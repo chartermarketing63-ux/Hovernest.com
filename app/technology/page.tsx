@@ -46,13 +46,13 @@ export default function TechnologyPage() {
       <section className="section section--white" id="platforms">
         <div className="wrap">
           <Reveal className="sec-head">
-            <p className="eyebrow">Official spec sheets</p>
-            <SplitText as="h2" className="mega mega--xl">Platforms built<br />for real missions.</SplitText>
+            <p className="eyebrow">Products</p>
+            <SplitText as="h2" className="mega">Hardware for<br />your fleet.</SplitText>
           </Reveal>
           <div className="products">
             {PRODUCTS.map((p, i) => (
               <Reveal key={p.id} as="article" className="product" delay={(i % 2) * 80}>
-                <div className={`product-media ${p.image ? '' : 'product-media--blank'}`}>{p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : <span aria-hidden>{p.code}</span>}</div>
+                <div className="product-media"><img src={p.image} alt={p.name} loading="lazy" /></div>
                 <div className="product-body">
                   <div className="product-meta"><span>{p.code}</span><span className={`tag ${p.status === 'Available' ? 'tag--ok' : ''}`}>{p.status}</span></div>
                   <h3 className="mega mega--sm">{p.name}</h3>
@@ -73,7 +73,7 @@ export default function TechnologyPage() {
         <div className="wrap">
           <Reveal className="sec-head">
             <p className="eyebrow eyebrow--light">Deployment pathway</p>
-            <SplitText as="h2" className="mega mega--xl mega--light">From first contact<br />to final delivery.</SplitText>
+            <SplitText as="h2" className="mega mega--light">From first contact<br />to final delivery.</SplitText>
             <p className="body-m body--light">A structured five-phase process. A successful pilot starts a transition sequence: programmes are engineered to evolve, not expire.</p>
           </Reveal>
           <ol className="pathway">

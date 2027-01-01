@@ -11,7 +11,7 @@ import FormatStrip from '@/components/FormatStrip';
 import PrizeCard from '@/components/PrizeCard';
 import EnrollButton from '@/components/EnrollButton';
 import { IconArrow } from '@/components/Icons';
-import { USE_CASES, NEUROFC, HERO_SPECS, HATZE, ARTICLE } from '@/lib/content';
+import { USE_CASES, NEUROFC, ARTICLE } from '@/lib/content';
 import SplitText from '@/components/SplitText';
 import VideoHero from '@/components/VideoHero';
 
@@ -43,12 +43,7 @@ export default function Home() {
         <div className="wrap band-inner">
           <Reveal><SplitText as="h2" className="mega mega--xl mega--light">Hours become<br />minutes.</SplitText></Reveal>
           <Reveal className="band-foot" delay={100}>
-            <ul className="specs">
-              {HERO_SPECS.map((s) => (
-                <li key={s.l}><b>{s.v}<small>{s.u}</small></b><span>{s.l}</span></li>
-              ))}
-            </ul>
-            <p className="specs-note">{HATZE.note}</p>
+            <p className="body-l body--light">A clinic that waits half a day for a road courier could get its parcel by air. That is what we are building HATZE D1 for.</p>
             <Link href="/partner" className="btn btn--light">Partner with Us</Link>
           </Reveal>
         </div>
@@ -78,7 +73,7 @@ export default function Home() {
         <div className="wrap">
           <Reveal className="sec-head sec-head--center">
             <p className="eyebrow">Hovernest Internship · For college students</p>
-            <SplitText as="h2" className="mega mega--xl">One Internship.<br />Three Tracks.</SplitText>
+            <SplitText as="h2" className="mega">One Internship.<br />Three Tracks.</SplitText>
             <p className="body-l">Pick the track that fits your department and build one real module of our drone delivery system, on your own.</p>
           </Reveal>
           <FormatStrip />
@@ -120,7 +115,7 @@ export default function Home() {
             <p className="body-m">That is the goal. Start with a pilot programme: integrate it into your operations, evaluate the outcomes, and scale with confidence. Our team confirms a deployment timeline within five days.</p>
             <div className="btn-row">
               <Link href="/partner" className="btn btn--primary">Request a consultation</Link>
-              <Link href="/technology#platforms" className="btn btn--ghost">See the platforms</Link>
+              <Link href="/technology" className="btn btn--ghost">See the technology</Link>
             </div>
           </Reveal>
         </div>

@@ -37,7 +37,7 @@ export default function HatzeFilm({ eyebrow = 'The film', title = 'Meet HATZE D1
     <section className="film" data-nav-dark>
       <div className="wrap film-head">
         <Reveal><p className="eyebrow eyebrow--light">{eyebrow}</p></Reveal>
-        <SplitText as="h2" className="mega mega--xl mega--light">{title}</SplitText>
+        <SplitText as="h2" className="mega mega--light">{title}</SplitText>
         {body && <Reveal delay={100}><p className="body-l body--light film-body">{body}</p></Reveal>}
       </div>
       <div className="wrap">
@@ -64,7 +64,7 @@ export default function HatzeFilm({ eyebrow = 'The film', title = 'Meet HATZE D1
             </button>
           )}
         </div>
-        <p className="film-note">Concept visualisation of the preliminary HATZE D1 design. Not yet built or flown.</p>
+        <p className="film-note">Concept visualisation of the preliminary HATZE D1 design.</p>
       </div>
     </section>
   );

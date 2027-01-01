@@ -18,7 +18,15 @@
   --purple-2: var(--accent-light);
   --purple-soft: var(--accent-soft);
 
-  /* type scale: fluid, ~1.25 on phones to ~1.33 on desktop */
+  /* type scale: fluid, ~1.25 on phones to ~1.33 on desktop.
+     Roles (use these, nothing in between):
+       step-7  full-width page hero H1        (.mega--xxl)
+       step-6  split hero H1, statement band  (.mega--xl)
+       step-5  every section H2               (.mega)
+       step-3  card / step titles H3          (.mega--sm, card h3)
+       step-1  lead paragraph                 (.body-l, .hero-sub)
+       step-0  body copy                      (.body-m)
+       step--1 eyebrows, labels, fine print   (.eyebrow, notes) */
   --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   --step-1: clamp(1.125rem, 1.04rem + 0.45vw, 1.375rem);
@@ -43,7 +51,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { overflow-x: clip; }
 body {
   margin: 0;
   font-family: var(--font-body), system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -731,22 +740,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .btn::after { display: none; }
 }
 
-/* hero: staggered build read-out */
-.hero-hud { position: absolute; z-index: 3; top: clamp(88px, 14vh, 130px); right: var(--pad); display: flex; flex-direction: column; gap: 8px; font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: rgba(247, 244, 232, 0.35); transition: opacity 0.4s; }
-.hero-hud li { display: flex; align-items: center; gap: 10px; transform: translateX(8px); opacity: 0.45; transition: color 0.4s, opacity 0.4s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-.hero-hud li span { font-family: var(--mega); font-size: 13px; letter-spacing: 0.04em; width: 22px; }
-.hero-hud li::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0; transition: opacity 0.3s; }
-.hero-hud li.is-on { color: var(--cream); opacity: 1; transform: none; }
-.hero-hud li.is-on::after { opacity: 1; background: var(--accent-light); box-shadow: 0 0 10px var(--accent-light); }
-.hero-hud.is-done li { color: rgba(247, 244, 232, 0.55); }
-.hero-hud.is-done li:last-child { color: var(--accent-light); }
-@media (max-width: 900px) { .hero-hud { display: none; } }
 .vision .statement { max-width: 26ch; }
-.hero-hud { align-items: flex-end; }
-.hero-hud li { flex-direction: row-reverse; }
 .specs-note { flex-basis: 100%; margin-top: 14px; font-size: var(--step--1); color: rgba(247, 244, 232, 0.55); max-width: 60ch; }
-.hero-hud .hero-hud-name { color: var(--cream); opacity: 1; transform: none; font-family: var(--mega); font-size: 15px; letter-spacing: 0.06em; margin-bottom: 4px; }
-.hero-hud .hero-hud-name::after { display: none; }
 
 /* ---------- HATZE D1 film */
 .film { background: var(--ink, #14130f); color: var(--cream); padding: clamp(80px, 11vw, 160px) 0; }
@@ -761,10 +756,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .film-note { margin-top: 16px; font-size: var(--step--1); color: rgba(247, 244, 232, 0.5); text-align: center; }
 @media (max-width: 640px) { .film-play { left: 12px; bottom: 12px; font-size: 13px; } .film-play-dot { width: 32px; height: 32px; } }
 
-/* product card without a photo */
-.product-media--blank { display: grid; place-items: center; background: radial-gradient(120% 90% at 30% 20%, var(--accent-soft, #ece6fd), transparent 60%), var(--cream); }
-.product-media--blank span { font-family: var(--mega); font-size: clamp(38px, 4.4vw, 64px); letter-spacing: 0.02em; color: color-mix(in srgb, var(--accent) 35%, transparent); }
-
 /* ---------- video hero */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .vhero { position: relative; height: 100vh; height: 100svh; min-height: 560px; background: #000; overflow: hidden; color: var(--cream); }
@@ -777,39 +768,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .vhero-ctrl button:hover { background: rgba(20,19,15,0.75); transform: translateY(-2px); }
 .vhero-ctrl svg { width: 20px; height: 20px; }
 .vhero-note { position: absolute; left: var(--pad); bottom: calc(-11vh + 4px); font-size: 12px; color: rgba(247,244,232,0.5); }
-
-/* 3D section (below the film) */
-.hero3d-head { position: absolute; left: 0; right: 0; top: clamp(96px, 16vh, 150px); z-index: 2; max-width: var(--wrap); pointer-events: none; }
-.hero3d-head .mega { margin: 10px 0 14px; }
-.hero3d-head .body-s { max-width: 34ch; }
-@media (max-width: 900px) { .hero3d-head { top: 90px; } }
-
-/* ---------- capsule reveal */
-.pod { position: relative; height: 380vh; background: #0f0f12; color: var(--cream); }
-.pod-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: 1fr; }
-.pod-glow { position: absolute; inset: 0; background: radial-gradient(45% 55% at 62% 50%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), radial-gradient(60% 40% at 60% 100%, rgba(255,255,255,0.08), transparent 70%); }
-.pod-stage { position: absolute; inset: 0 0 0 30%; }
-.pod-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s var(--ease); }
-.pod-canvas.is-on { opacity: 1; }
-.pod-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.pod-labels { position: absolute; inset: 0; pointer-events: none; }
-.pod-label { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 18px; border-radius: 999px; background: rgba(15,15,18,0.72); backdrop-filter: blur(6px); border: 1px solid rgba(247,244,232,0.12); font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: var(--cream); opacity: 0; will-change: transform; margin: -10px 0 0 10px; }
-.pod-label i { position: absolute; left: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-light); box-shadow: 0 0 10px var(--accent-light); }
-.pod-copy { position: relative; z-index: 2; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; }
-.pod-steps { position: relative; max-width: 380px; min-height: 260px; margin-top: 18px; }
-.pod-steps li { position: absolute; inset: 0 auto auto 0; opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); pointer-events: none; }
-.pod-steps li.is-on { opacity: 1; transform: none; pointer-events: auto; }
-.pod-steps .mega { margin: 8px 0 14px; }
-.pod-k { font-family: var(--mega); color: var(--accent-light); font-size: 18px; letter-spacing: 0.06em; }
-.pod-bar { width: 180px; height: 2px; background: rgba(247,244,232,0.15); margin-top: 24px; }
-.pod-bar span { display: block; height: 100%; background: var(--accent-light); transform-origin: left; }
-@media (max-width: 900px) {
-  .pod { height: 300vh; }
-  .pod-stage { inset: 40% 0 0 0; }
-  .pod-copy { justify-content: flex-start; padding-top: 96px; }
-  .pod-steps { min-height: 200px; }
-  .pod-label { display: none; }
-}
 
 /* ---------- HATZE showcase (stills) */
 .showcase { background: #0f0f12; color: var(--cream); padding: clamp(90px, 11vw, 160px) 0 clamp(70px, 9vw, 120px); }
@@ -826,3 +784,30 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .showcase-card figcaption b { color: var(--cream); font-weight: 600; }
 .showcase-note { margin-top: 36px; font-size: var(--step--1); color: rgba(247, 244, 232, 0.45); text-align: center; }
 @media (max-width: 800px) { .showcase-pair { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   Internship page: hierarchy pass
+   hero headline → lead → primary action → facts; one H2 size per section
+   ========================================================= */
+.ihero { padding: clamp(120px, 14vh, 160px) 0 clamp(90px, 10vw, 130px); }
+.ihero-copy .mega { margin-bottom: var(--space-3); }
+.ihero-lead { font-size: var(--step-1); max-width: 38ch; }
+.ihero-copy .btn-row { margin-top: var(--space-4); }
+.ihero-copy .format { margin-top: var(--space-3); }
+.sec-head { max-width: calc((var(--wrap) - 2 * var(--pad)) * 8 / 12); }
+.sec-head--center { margin-inline: auto; }
+.timeline h3 { font-size: var(--step-2); margin-top: var(--space-4); }
+.timeline-n { font-size: var(--step-4); }
+.prize-section .sec-head { margin-bottom: var(--space-4); }
+@media (min-width: 901px) {
+  .ihero-grid { align-items: center; }
+  .ihero-grid > :nth-child(1) { grid-column: 1 / span 6; }
+  .ihero-grid > :nth-child(2) { grid-column: 7 / span 6; }
+}
+@media (max-width: 900px) {
+  /* on phones the prize badge sits under the video instead of covering it */
+  .ihero-prize-pill { position: static; margin-top: var(--space-2); max-width: none; }
+}
+.form-done { align-content: start; gap: var(--space-2); }
+.form-done .btn { justify-self: start; margin-top: var(--space-2); }
+.form .btn[disabled] { opacity: 0.7; cursor: progress; }

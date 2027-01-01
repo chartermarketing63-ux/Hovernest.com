@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-top">
           <div className="footer-cta">
-            <p className="footer-kicker">Built in India. Deployed globally.</p>
+            <p className="footer-kicker">Built in India. For India.</p>
             <div className="btn-row">
               <Link href="/partner" className="btn btn--light">Partner with Us</Link>
               <Link href="/internship" className="btn btn--ghost-light">Explore Internships</Link>

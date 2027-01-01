@@ -8,7 +8,7 @@ export default function HatzeShowcase() {
     <section className="showcase" data-nav-dark aria-label="HATZE D1">
       <div className="wrap showcase-head">
         <Reveal><p className="eyebrow eyebrow--light">{HATZE.name} · {HATZE.version}</p></Reveal>
-        <SplitText as="h2" className="mega mega--xl mega--light">Meet HATZE D1.</SplitText>
+        <SplitText as="h2" className="mega mega--light">Meet HATZE D1.</SplitText>
         <Reveal delay={100}><p className="body-l body--light">Our own winged delivery drone. It rises vertically, cruises on a wing, and lowers your parcel on a cable, so it never has to land.</p></Reveal>
       </div>
       <Reveal className="wrap showcase-hero">

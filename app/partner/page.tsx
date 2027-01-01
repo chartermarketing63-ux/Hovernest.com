@@ -13,7 +13,7 @@ export default function PartnerPage() {
       <div className="wrap partner-grid">
         <div>
           <p className="eyebrow">Partner with Us</p>
-          <h1 className="mega mega--xxl">Let&apos;s get your deliveries in the air.</h1>
+          <h1 className="mega mega--xl">Let&apos;s get your deliveries in the air.</h1>
           <p className="body-l">Pilot programmes, drone deployments or AI flight systems: talk directly with our engineering team. We reply within 24–48 hours.</p>
           <div className="contact-info">
             <div><h4>Email</h4><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>

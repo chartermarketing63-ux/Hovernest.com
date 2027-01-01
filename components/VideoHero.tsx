@@ -74,7 +74,7 @@ export default function VideoHero() {
             </button>
           </div>
         </div>
-        <p className="vhero-note">Concept visualisation of the preliminary HATZE D1 design. Not yet built or flown.</p>
+        <p className="vhero-note">Concept visualisation of the preliminary HATZE D1 design.</p>
       </div>
     </section>
   );

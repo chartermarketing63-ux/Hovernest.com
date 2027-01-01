@@ -7,13 +7,18 @@ export const SITE = {
   tagline: 'Drone delivery, built for India.',
   goal: "Our goal is to become India's largest drone delivery partner by 2030.",
   email: 'info@hovernest.com',
-  careersEmail: 'careers@hovernest.com',
-  privacyEmail: 'privacy@hovernest.com',
-  legalEmail: 'legal@hovernest.com',
+  // Hovernest has one inbox: careers, privacy and legal mail all go to info@.
+  careersEmail: 'info@hovernest.com',
+  privacyEmail: 'info@hovernest.com',
+  legalEmail: 'info@hovernest.com',
+  // Where the Partner with Us form is delivered. FormSubmit emails every submission to SITE.email.
+  // The very first submission triggers a one-time "Activate form" email to that inbox: click it once.
+  // To use another service (Formspree, Web3Forms…) set NEXT_PUBLIC_FORM_ENDPOINT in Vercel.
+  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || 'https://formsubmit.co/ajax/info@hovernest.com',
   address: ['JAYA PLAZA, 25/10, 60FT Road,', 'SivaSakthi Nagar, Annanur, Cholambedu,', 'Chennai, Tamil Nadu 600062'],
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=JAYA+PLAZA+60FT+Road+Annanur+Chennai+600062',
   hours: [
-    ['Monday — Friday', '9:00 AM – 6:00 PM IST'],
+    ['Monday – Friday', '9:00 AM – 6:00 PM IST'],
     ['Saturday', '10:00 AM – 4:00 PM IST'],
     ['Sunday', 'Closed'],
   ],

@@ -34,7 +34,7 @@ export default function CompanyPage() {
 
       <section className="section section--cream">
         <div className="wrap">
-          <Reveal className="sec-head"><p className="eyebrow">The mission</p><SplitText as="h2" className="mega mega--xl">Three commitments<br />behind every flight.</SplitText></Reveal>
+          <Reveal className="sec-head"><p className="eyebrow">The mission</p><SplitText as="h2" className="mega">Three commitments<br />behind every flight.</SplitText></Reveal>
           <div className="cards3">
             {COMMITMENTS.map((c, i) => (
               <Reveal key={c.title} className="card-img" delay={i * 80}>
@@ -49,7 +49,7 @@ export default function CompanyPage() {
 
       <section className="section section--white">
         <div className="wrap">
-          <Reveal className="sec-head"><p className="eyebrow">Leadership</p><SplitText as="h2" className="mega mega--xl">The people behind<br />the platform.</SplitText></Reveal>
+          <Reveal className="sec-head"><p className="eyebrow">Leadership</p><SplitText as="h2" className="mega">The people behind<br />the platform.</SplitText></Reveal>
           <div className="team">
             {TEAM.map((t, i) => (
               <Reveal key={t.name} className="person" delay={i * 80}>
@@ -67,7 +67,7 @@ export default function CompanyPage() {
 
       <section className="section section--dark" id="gallery">
         <div className="wrap">
-          <Reveal className="sec-head"><p className="eyebrow eyebrow--light">Gallery</p><SplitText as="h2" className="mega mega--xl mega--light">Missions, technology<br />and field operations.</SplitText></Reveal>
+          <Reveal className="sec-head"><p className="eyebrow eyebrow--light">Gallery</p><SplitText as="h2" className="mega mega--light">Missions, technology<br />and field operations.</SplitText></Reveal>
           <div className="gallery">
             {GALLERY.map((g, i) => (
               <Reveal key={g.src} as="figure" className={`gallery-tile ${i === 0 ? 'is-wide' : ''}`} delay={(i % 3) * 70}>

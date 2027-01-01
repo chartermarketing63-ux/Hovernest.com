@@ -46,8 +46,8 @@ export default function InternshipPage() {
         <div className="wrap ihero-grid">
           <div className="ihero-copy">
             <p className="eyebrow eyebrow--light">Drone internship for college students</p>
-            <SplitText as="h1" className="mega mega--xxl mega--light">Build real drones.<br /><span className="grad">In one month.</span></SplitText>
-            <p className="hero-sub">Work on a real module of India&apos;s drone delivery system: hardware, electronics or AI. Online, individual, and judged by the Hovernest team.</p>
+            <SplitText as="h1" className="mega mega--xl mega--light">Build real drones.<br /><span className="grad">In one month.</span></SplitText>
+            <p className="hero-sub ihero-lead">Work on a real module of India&apos;s drone delivery system: hardware, electronics or AI. Online, individual, and judged by the Hovernest team.</p>
             <div className="btn-row">
               <EnrollButton variant="light" />
               <a href="#tracks" className="btn btn--ghost-light">See the 3 tracks</a>
@@ -67,24 +67,10 @@ export default function InternshipPage() {
         <div className="wrap">
           <Reveal className="sec-head sec-head--center">
             <p className="eyebrow">Choose your track</p>
-            <SplitText as="h2" className="mega mega--xl">One Internship. Three Tracks.</SplitText>
+            <SplitText as="h2" className="mega">One Internship.<br />Three Tracks.</SplitText>
             <p className="body-l">Every student works individually on one module. Here&apos;s what you could build.</p>
           </Reveal>
           <TrackCards detailed />
-        </div>
-      </section>
-
-      <section className="section section--dark">
-        <div className="wrap prize-section">
-          <Reveal className="sec-head">
-            <p className="eyebrow eyebrow--light">The prize</p>
-            <SplitText as="h2" className="mega mega--xl mega--light">Win {INTERNSHIP.prize}.<br />And a drone with your name on it.</SplitText>
-          </Reveal>
-          <Reveal delay={100}><PrizeCard /></Reveal>
-          <Reveal className="judging" delay={180}>
-            <h3>How projects are judged</h3>
-            <ul>{JUDGING.map((j) => <li key={j}>{j}</li>)}</ul>
-          </Reveal>
         </div>
       </section>
 
@@ -92,7 +78,7 @@ export default function InternshipPage() {
         <div className="wrap">
           <Reveal className="sec-head">
             <p className="eyebrow">How it works</p>
-            <SplitText as="h2" className="mega">From enrolment to presentation in 4 weeks.</SplitText>
+            <SplitText as="h2" className="mega">From application to presentation in 4 weeks.</SplitText>
           </Reveal>
           <ol className="timeline">
             {STEPS.map((s, i) => (
@@ -103,6 +89,20 @@ export default function InternshipPage() {
               </Reveal>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="section section--dark">
+        <div className="wrap prize-section">
+          <Reveal className="sec-head">
+            <p className="eyebrow eyebrow--light">The prize</p>
+            <SplitText as="h2" className="mega mega--light">Win {INTERNSHIP.prize}.<br />And a drone with your name on it.</SplitText>
+          </Reveal>
+          <Reveal delay={100}><PrizeCard /></Reveal>
+          <Reveal className="judging" delay={180}>
+            <h3>How projects are judged</h3>
+            <ul>{JUDGING.map((j) => <li key={j}>{j}</li>)}</ul>
+          </Reveal>
         </div>
       </section>
 
@@ -142,8 +142,8 @@ export default function InternshipPage() {
       <section className="section section--dark enroll" id="enroll">
         <div className="wrap enroll-grid">
           <Reveal>
-            <p className="eyebrow eyebrow--light">Enroll</p>
-            <SplitText as="h2" className="mega mega--xl mega--light">Your seat is {INTERNSHIP.price}.</SplitText>
+            <p className="eyebrow eyebrow--light">Apply</p>
+            <SplitText as="h2" className="mega mega--light">Your seat is {INTERNSHIP.price}.</SplitText>
             <ul className="checks">
               <li><IconCheck /> 1-month online internship</li>
               <li><IconCheck /> One real module of the Hovernest system, built by you</li>

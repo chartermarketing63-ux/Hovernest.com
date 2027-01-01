@@ -42,12 +42,12 @@ export const COMMITMENTS = [
   },
   {
     title: 'Safe.',
-    body: 'Every system decision is governed by certified redundancy, deterministic failover logic and operational risk registers.',
+    body: 'Every system decision is backed by built-in redundancy, deterministic failover logic and operational risk registers.',
     image: '/images/site/planning_room.webp',
   },
 ];
 
-export const COMPLIANCE = ['DGCA compliance-ready', 'BVLOS capable (testing phase)', 'PX4 / Ardupilot compatible'];
+export const COMPLIANCE = ['DGCA compliance-ready', 'BVLOS subject to DGCA approval', 'PX4 / Ardupilot compatible'];
 
 export const NEUROFC = {
   stats: [
@@ -66,7 +66,7 @@ export const NEUROFC = {
 export const HATZE = {
   name: 'HATZE D1',
   version: 'R07',
-  note: 'Design targets for the preliminary HATZE D1 (R07) design. Not yet built or flown.',
+  note: 'Design targets for the preliminary HATZE D1 (R07) design.',
 };
 export const HERO_SPECS = [
   { v: '3', u: 'kg', l: 'Payload' },
@@ -92,40 +92,12 @@ export type Product = {
   desc: string;
   specs: [string, string][];
   features: string[];
-  image?: string;
+  image: string;
 };
 
 export const PRODUCTS: Product[] = [
   {
-    id: 'vtol', code: 'SPEC-01', status: 'Available', name: 'Multipurpose VTOL Drone',
-    tagline: 'Hybrid VTOL for long-range mapping, surveillance and delivery.',
-    desc: 'Vertical takeoff and landing, efficient fixed-wing forward flight and autonomous waypoint navigation.',
-    specs: [['Wingspan', '1.8 – 2.5 m'], ['Payload', '2–5 kg'], ['Flight time', '90–150 min'], ['Range', '50–120 km'], ['Cruise speed', '60–100 km/h']],
-    features: ['Hybrid propulsion system', 'Modular payload bay', 'AI-assisted flight stabilisation', 'Carbon fibre airframe, BLDC motors + ESC', 'PX4 / Ardupilot compatible; NeuroFC ready', 'DGCA compliance-ready; BVLOS capable (testing phase)'],
-  },
-  {
-    id: 'survey', code: 'SPEC-02', status: 'Pre-order', name: 'Fixed-Wing Survey Drone',
-    tagline: 'Long-endurance, mapping-grade aerial survey platform.',
-    desc: 'For land surveying, agriculture mapping and GIS data collection with autonomous mission planning.',
-    specs: [['Flight time', '120–180 min'], ['Range', '100+ km'], ['Payload', 'High-res RGB / multispectral']],
-    features: ['Long endurance', 'Mapping-grade accuracy', 'Autonomous waypoint navigation', 'Autonomous mission planning'],
-  },
-  {
-    id: 'agri', code: 'SPEC-03', status: 'Available', name: 'Precision Agriculture Drone',
-    tagline: 'Smart spraying with variable-rate field execution.',
-    desc: 'Fertiliser spraying, pesticide application and crop monitoring over high-throughput routes.',
-    specs: [['Tank', '10–20 L'], ['Coverage', '10–15 acres/hr'], ['Flight time', '20–40 min']],
-    features: ['Smart spraying system', 'Variable rate application', 'Terrain following'],
-  },
-  {
-    id: 'fpv', code: 'SPEC-04', status: 'Available', name: 'FPV Racing / Inspection Drone',
-    tagline: 'High-agility platform for rapid inspection and response.',
-    desc: 'Industrial inspection, search and rescue, and training missions with low-latency video.',
-    specs: [['Speed', '120–180 km/h'], ['Flight time', '10–20 min'], ['Camera', 'HD FPV + optional thermal']],
-    features: ['High agility', 'Real-time video transmission', 'Modular frame', 'Compact design'],
-  },
-  {
-    id: 'neurofc', code: 'SPEC-05', status: 'Available', name: 'NeuroFC Ground Controller',
+    id: 'neurofc', code: 'SPEC-01', status: 'Available', name: 'NeuroFC Flight Controller',
     tagline: 'AI-native flight control for autonomous UAV operations.',
     desc: 'Mission planning, onboard inference and real-time command and control across UAV operations.',
     specs: [['Compute', 'NVIDIA Jetson-class edge'], ['Sensors', 'IMU, GPS, vision'], ['Link', '4G/5G, RF telemetry']],
@@ -133,7 +105,7 @@ export const PRODUCTS: Product[] = [
     image: '/images/site/neurofc_board.webp',
   },
   {
-    id: 'parts', code: 'SPEC-06', status: 'Available', name: 'Spare Parts & Accessories',
+    id: 'parts', code: 'SPEC-02', status: 'Available', name: 'Spare Parts & Accessories',
     tagline: 'High-durability, modular replacement ecosystem.',
     desc: 'Keeps fleets mission-ready with rapid replacement cycles and broad platform compatibility.',
     specs: [['Range', 'Props, batteries, motors, ESCs, frames, sensors']],
@@ -181,7 +153,7 @@ export const CAREERS = {
   roles: [
     {
       t: 'Drone Systems Engineer', team: 'Aerospace Engineering', loc: 'Chennai, India', type: 'Full-time',
-      d: 'Design, build and test UAV systems across our VTOL and fixed-wing platforms. Own the full cycle from concept to certified flight.',
+      d: 'Design, build and test UAV systems across our VTOL and fixed-wing platforms. Own the full cycle from concept to flight testing.',
     },
     { t: 'AI / ML Engineer', team: 'Autonomy & Intelligence', loc: 'Chennai, India · Remote considered', type: 'Full-time', d: '' },
     { t: 'Embedded Systems Engineer', team: 'Flight Controllers & Firmware', loc: 'Chennai, India', type: 'Full-time', d: '' },
@@ -235,8 +207,8 @@ export const LEGAL: Record<string, { title: string; sub: string; sections: [stri
       ['Information we collect', 'We collect information you provide directly to us, such as when you create an account, fill out a form, request a demo, or contact us for support. This may include your name, email address, phone number, company information, and any other information you choose to provide.'],
       ['How we use your information', 'We use the information we collect to provide, maintain, and improve our services, to process your requests, to communicate with you, and to send you technical notices and support messages.'],
       ['Information sharing', 'We do not sell, trade, or rent your personal information to third parties. We may share your information with service providers who assist us in operating our website and conducting our business, subject to confidentiality agreements.'],
-      ['Your rights', 'You have the right to access, update, or delete your personal information at any time. To exercise these rights, please contact us at privacy@hovernest.com.'],
-      ['Contact us', 'If you have any questions about this Privacy Policy, please contact us at privacy@hovernest.com.'],
+      ['Your rights', 'You have the right to access, update, or delete your personal information at any time. To exercise these rights, please contact us at info@hovernest.com.'],
+      ['Contact us', 'If you have any questions about this Privacy Policy, please contact us at info@hovernest.com.'],
     ],
   },
   terms: {
@@ -246,7 +218,7 @@ export const LEGAL: Record<string, { title: string; sub: string; sections: [stri
       ['Acceptance of terms', "By accessing and using Hovernest's website and services, you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services."],
       ['Use of services', 'You agree to use our services only for lawful purposes and in accordance with these Terms. You are responsible for ensuring that your use of the services complies with all applicable laws and regulations.'],
       ['Limitation of liability', 'Hovernest shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use our services.'],
-      ['Contact', 'If you have any questions about these Terms, please contact us at legal@hovernest.com.'],
+      ['Contact', 'If you have any questions about these Terms, please contact us at info@hovernest.com.'],
     ],
   },
   cookies: {
@@ -256,7 +228,7 @@ export const LEGAL: Record<string, { title: string; sub: string; sections: [stri
       ['What are cookies', 'Cookies are small text files that are placed on your device when you visit our website. They help us provide you with a better experience by remembering your preferences and understanding how you use our site.'],
       ['Types of cookies we use', 'We use the following types of cookies: essential cookies required for the website to function, analytics cookies that help us understand how visitors interact with the site, and preference cookies that remember your settings between visits.'],
       ['Third-party services', 'We may use third-party services such as Google Analytics and Meta Pixel that also use cookies to collect information about your use of our website. These third parties have their own privacy policies governing their use of information.'],
-      ['Contact', 'If you have any questions about our use of cookies, please contact us at privacy@hovernest.com.'],
+      ['Contact', 'If you have any questions about our use of cookies, please contact us at info@hovernest.com.'],
     ],
   },
 };
