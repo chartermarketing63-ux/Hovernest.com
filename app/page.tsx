@@ -6,12 +6,7 @@ import LogoStrip from '@/components/LogoStrip';
 import HowItWorks from '@/components/HowItWorks';
 import WhyDiamonds from '@/components/WhyDiamonds';
 import Reveal from '@/components/Reveal';
-import TrackCards from '@/components/TrackCards';
-import FormatStrip from '@/components/FormatStrip';
-import PrizeCard from '@/components/PrizeCard';
-import EnrollButton from '@/components/EnrollButton';
-import { IconArrow } from '@/components/Icons';
-import { USE_CASES, NEUROFC, ARTICLE } from '@/lib/content';
+import { USE_CASES } from '@/lib/content';
 import SplitText from '@/components/SplitText';
 import VideoHero from '@/components/VideoHero';
 
@@ -50,62 +45,6 @@ export default function Home() {
       </section>
 
       <WhyDiamonds />
-
-      <section className="section section--cream">
-        <div className="wrap nfc">
-          <Reveal className="nfc-media"><img src="/images/site/neurofc_board.webp" alt="NeuroFC flight controller board" loading="lazy" /></Reveal>
-          <Reveal className="nfc-copy" delay={100}>
-            <p className="eyebrow">NeuroFC</p>
-            <SplitText as="h2" className="mega">The flight controller that thinks ahead.</SplitText>
-            <p className="body-m">NeuroFC replaces single-loop PID logic with a layered decision architecture: parallel perception, world-modelling and contingency threads that respond to adversarial inputs in under 20 milliseconds.</p>
-            <ul className="stats">
-              {NEUROFC.stats.map((s) => <li key={s.l}><b>{s.v}</b><span>{s.l}</span></li>)}
-            </ul>
-            <ul className="nfc-how">
-              {NEUROFC.how.map((h) => <li key={h.t}><strong>{h.t}</strong><span>{h.d}</span></li>)}
-            </ul>
-            <Link href="/technology" className="link-arrow">Explore the technology <IconArrow /></Link>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section section--white" id="internship">
-        <div className="wrap">
-          <Reveal className="sec-head sec-head--center">
-            <p className="eyebrow">Hovernest Internship · For college students</p>
-            <SplitText as="h2" className="mega">One Internship.<br />Three Tracks.</SplitText>
-            <p className="body-l">Pick the track that fits your department and build one real module of our drone delivery system, on your own.</p>
-          </Reveal>
-          <FormatStrip />
-          <TrackCards />
-          <Reveal className="intern-cta">
-            <PrizeCard />
-            <div className="intern-cta-actions">
-              <EnrollButton label="Apply Now" />
-              <Link href="/internship" className="link-arrow">Full details <IconArrow /></Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section section--cream">
-        <div className="wrap">
-          <Reveal className="sec-head sec-head--split">
-            <SplitText as="h2" className="mega">From the journal</SplitText>
-          </Reveal>
-          <Reveal>
-            <Link href={`/journal/${ARTICLE.slug}`} className="journal-card">
-              <div className="journal-media"><img src={ARTICLE.image} alt="" loading="lazy" /></div>
-              <div className="journal-copy">
-                <p className="eyebrow">{ARTICLE.category} · {ARTICLE.read}</p>
-                <h3 className="mega mega--sm">{ARTICLE.title}</h3>
-                <p className="body-m">{ARTICLE.dek}</p>
-                <span className="link-arrow">Read article <IconArrow /></span>
-              </div>
-            </Link>
-          </Reveal>
-        </div>
-      </section>
 
       <section className="section section--white goal">
         <div className="wrap goal-grid">

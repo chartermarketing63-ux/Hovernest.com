@@ -45,6 +45,16 @@ export const INTERNSHIP_VIDEO = {
   poster: '/creatives/lab-dark.webp',
 };
 
+// Hovernest drone simulator (paid). Files, video and payment link come later:
+//  - buyUrl: a Razorpay / Zoho payment link. Empty = the button collects early-access requests instead.
+//  - video: an .mp4 in /public/video/ or a YouTube/Vimeo embed URL. Empty = a "preview coming soon" panel.
+export const SIMULATOR = {
+  name: 'Hovernest Drone Simulator',
+  price: '₹999',
+  buyUrl: process.env.NEXT_PUBLIC_SIMULATOR_BUY_URL || '',
+  video: process.env.NEXT_PUBLIC_SIMULATOR_VIDEO || '',
+};
+
 export const INTERNSHIP = {
   price: '₹3,999',
   duration: '1 month',
@@ -143,6 +153,7 @@ export const JUDGING = ['Performance', 'Safety', 'Cost', 'Originality', 'Present
 export const NAV = [
   { href: '/technology', label: 'Technology' },
   { href: '/internship', label: 'Internship' },
+  { href: '/simulator', label: 'Simulator' },
   { href: '/company', label: 'Company' },
   { href: '/careers', label: 'Careers' },
 ];

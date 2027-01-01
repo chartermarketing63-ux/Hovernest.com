@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SITE } from '@/lib/site';
 
-const TYPES = ['Pilot programme', 'Request a Demo', 'Product Quote', 'Partnership', 'Careers / Internship', 'Technical Support', 'Other'];
+const TYPES = ['Pilot programme', 'Request a Demo', 'Product Quote', 'Partnership', 'Careers / Internship', 'Simulator', 'Technical Support', 'Other'];
 const TIMELINES = ['Immediate (0–1 month)', 'Short-term (1–3 months)', 'Medium-term (3–6 months)', 'Long-term (6+ months)'];
 const LABELS: Record<string, string> = {
   name: 'Full name', email: 'Email', phone: 'Phone', org: 'Company / Organisation',
