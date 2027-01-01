@@ -62,11 +62,17 @@ export const NEUROFC = {
   ],
 };
 
+// HATZE D1 (R07): calculated design targets for a preliminary design, not tested figures.
+export const HATZE = {
+  name: 'HATZE D1',
+  version: 'R07',
+  note: 'Design targets for the preliminary HATZE D1 (R07) design. Not yet built or flown.',
+};
 export const HERO_SPECS = [
-  { v: '50–120', u: 'km', l: 'Range' },
-  { v: '2–5', u: 'kg', l: 'Payload' },
-  { v: '90–150', u: 'min', l: 'Flight time' },
-  { v: '60–100', u: 'km/h', l: 'Cruise speed' },
+  { v: '3', u: 'kg', l: 'Payload' },
+  { v: '~79', u: 'km/h', l: 'Cruise speed (22 m/s)' },
+  { v: '~10', u: 'km', l: 'Range each way from the nest' },
+  { v: '3.0', u: 'm', l: 'Wingspan' },
 ];
 
 export const PATHWAY = [

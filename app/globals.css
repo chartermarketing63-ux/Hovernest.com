@@ -744,3 +744,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .vision .statement { max-width: 26ch; }
 .hero-hud { align-items: flex-end; }
 .hero-hud li { flex-direction: row-reverse; }
+.specs-note { flex-basis: 100%; margin-top: 14px; font-size: var(--step--1); color: rgba(247, 244, 232, 0.55); max-width: 60ch; }
+.hero-hud .hero-hud-name { color: var(--cream); opacity: 1; transform: none; font-family: var(--mega); font-size: 15px; letter-spacing: 0.06em; margin-bottom: 4px; }
+.hero-hud .hero-hud-name::after { display: none; }

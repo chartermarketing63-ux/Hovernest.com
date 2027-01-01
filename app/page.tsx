@@ -11,7 +11,7 @@ import FormatStrip from '@/components/FormatStrip';
 import PrizeCard from '@/components/PrizeCard';
 import EnrollButton from '@/components/EnrollButton';
 import { IconArrow } from '@/components/Icons';
-import { USE_CASES, NEUROFC, HERO_SPECS, ARTICLE } from '@/lib/content';
+import { USE_CASES, NEUROFC, HERO_SPECS, HATZE, ARTICLE } from '@/lib/content';
 import SplitText from '@/components/SplitText';
 
 export default function Home() {
@@ -45,6 +45,7 @@ export default function Home() {
                 <li key={s.l}><b>{s.v}<small>{s.u}</small></b><span>{s.l}</span></li>
               ))}
             </ul>
+            <p className="specs-note">{HATZE.note}</p>
             <Link href="/partner" className="btn btn--light">Partner with Us</Link>
           </Reveal>
         </div>

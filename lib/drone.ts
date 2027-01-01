@@ -1,12 +1,10 @@
 import * as THREE from 'three';
 
 /**
- * Procedural, web-ready model of the Hovernest delivery drone, built to match
- * the reference render: white blended fuselage, long swept gull wings, two
- * tandem rotor pods per side, nose camera, under-slung gimbal dome and
- * curved black landing legs. Front of the aircraft faces +Z.
- *
- * Swap for a GLB from the real CAD files later via loadDroneGLB() if available.
+ * Procedural, web-ready model of HATZE D1 (R07), Hovernest's delivery drone design:
+ * white winged VTOL, 4 lift rotors on twin booms, rear pusher, arch-shaped tail,
+ * no landing legs, delivery capsule on a cable. Front of the aircraft faces +Z.
+ * Approximated from the design brief; replace with the R07 .glb when available.
  */
 
 export type DroneRig = {
@@ -52,7 +50,7 @@ function taperedTube(
 
 export function buildDrone(): DroneRig {
   const root = new THREE.Group();
-  root.name = 'HovernestDrone';
+  root.name = 'HATZE-D1';
   const disposables: { dispose: () => void }[] = [];
   const track = <T extends { dispose: () => void }>(x: T) => (disposables.push(x), x);
 
@@ -88,152 +86,166 @@ export function buildDrone(): DroneRig {
   };
   let stage = 0; // assembly order: 0 body, 1 wings, 2 rotor pods, 3 underside, 4 accent lights
 
-  // ---------- fuselage: smooth blended body, slightly pointed top
-  const body = add(new THREE.SphereGeometry(1, 64, 48), shell);
-  body.scale.set(0.42, 0.24, 0.78);
-  const crest = add(new THREE.SphereGeometry(1, 48, 32), shell);
-  crest.scale.set(0.2, 0.13, 0.55);
-  crest.position.set(0, 0.15, -0.05);
-  // purple accent spine + nose stripe
-  stage = 4;
-  const spine = add(new THREE.CapsuleGeometry(0.018, 0.62, 6, 12), purple);
-  spine.rotation.x = Math.PI / 2;
-  spine.position.set(0, 0.275, -0.05);
-  stage = 0;
-  // under-body fairing
-  const belly = add(new THREE.SphereGeometry(1, 48, 32), shellMid);
-  belly.scale.set(0.3, 0.14, 0.6);
-  belly.position.set(0, -0.12, -0.02);
-
-  // nose camera (front face)
-  const camRing = add(new THREE.TorusGeometry(0.085, 0.02, 16, 40), dark);
-  camRing.position.set(0, 0.0, 0.765);
-  const camHousing = add(new THREE.CylinderGeometry(0.085, 0.095, 0.06, 40), black);
-  camHousing.rotation.x = Math.PI / 2;
-  camHousing.position.set(0, 0.0, 0.75);
-  const lens = add(new THREE.SphereGeometry(0.055, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), glass);
-  lens.rotation.x = Math.PI / 2;
-  lens.position.set(0, 0.0, 0.775);
-  const noseLed = add(new THREE.SphereGeometry(0.014, 12, 8), purple);
-  noseLed.userData.stage = 4;
-  noseLed.position.set(0, 0.12, 0.7);
-
-  // ---------- wings: long, swept, drooping tips (gull wing)
   const leds: THREE.Mesh[] = [];
   const rotors: THREE.Object3D[] = [];
   const blurDiscs: THREE.Mesh[] = [];
+  const pushers: THREE.Object3D[] = [];
 
+  // HATZE D1 (R07), approximated from the design brief until the real .glb lands:
+  // white winged VTOL, 3.0 m span, 4 lift rotors on two booms, rear pusher,
+  // arch-shaped tail, no landing legs, delivery capsule lowered on a cable.
+
+  // ---------- stage 0: fuselage
+  const body = add(new THREE.SphereGeometry(1, 64, 48), shell);
+  body.scale.set(0.34, 0.3, 1.12);
+  body.position.set(0, 0, 0.1);
+  const tailCone = add(
+    taperedTube(
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0.02, -0.55),
+        new THREE.Vector3(0, 0.06, -1.0),
+        new THREE.Vector3(0, 0.1, -1.3),
+      ]),
+      40, 0.27, (t) => 1 - t * 0.72, 1,
+    ),
+    shell,
+  );
+  tailCone.position.y = 0;
+  const canopy = add(new THREE.SphereGeometry(1, 48, 32), glass);
+  canopy.scale.set(0.2, 0.1, 0.34);
+  canopy.position.set(0, 0.2, 0.6);
+  const belly = add(new THREE.SphereGeometry(1, 48, 32), shellMid);
+  belly.scale.set(0.24, 0.12, 0.7);
+  belly.position.set(0, -0.2, 0.05);
+
+  // ---------- stage 1: high straight wing (3.0 m span) with small winglets
   stage = 1;
   for (const s of [-1, 1]) {
-    const wingCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(s * 0.25, 0.04, -0.05),
-      new THREE.Vector3(s * 0.8, 0.13, -0.12),
-      new THREE.Vector3(s * 1.5, 0.12, -0.2),
-      new THREE.Vector3(s * 2.25, -0.02, -0.3),
-      new THREE.Vector3(s * 2.85, -0.3, -0.38),
-      new THREE.Vector3(s * 3.12, -0.52, -0.42),
-    ], false, 'catmullrom', 0.5);
-    add(
-      taperedTube(wingCurve, 96, 0.11, (t) => (t < 0.08 ? 1.25 - t * 3 : Math.max(0.08, 1.05 - t * 0.98)), 0.42),
-      shell,
-    );
-
-    // small canard fin under each wing root (as in the reference)
-    const fin = add(
+    const wing = add(
       taperedTube(
         new THREE.CatmullRomCurve3([
-          new THREE.Vector3(s * 0.3, -0.12, 0.12),
-          new THREE.Vector3(s * 0.8, -0.16, 0.05),
-          new THREE.Vector3(s * 1.25, -0.14, -0.02),
+          new THREE.Vector3(s * 0.15, 0.27, 0.12),
+          new THREE.Vector3(s * 1.6, 0.31, 0.06),
+          new THREE.Vector3(s * 3.0, 0.36, -0.02),
         ]),
-        24, 0.05, (t) => 1 - t * 0.8, 0.35,
+        80, 0.3, (t) => 1 - t * 0.45, 0.16,
       ),
-      shellMid,
+      shell,
     );
-    fin.position.y = -0.02;
+    wing.userData.stage = 1;
+    const tip = add(new THREE.BoxGeometry(0.03, 0.26, 0.32), shellMid);
+    tip.position.set(s * 3.02, 0.46, -0.04);
+    tip.rotation.z = s * -0.15;
+    const nav = add(new THREE.SphereGeometry(0.03, 12, 8), red);
+    nav.position.set(s * 3.03, 0.36, 0.1);
+    leds.push(nav);
+  }
 
-    // tandem rotor pod on the wing
-    const podX = s * 1.32;
-    const pod = new THREE.Group();
-    pod.position.set(podX, 0.12, -0.17);
-    pod.userData.stage = 2;
-    root.add(pod);
-    const boom = add(new THREE.CapsuleGeometry(0.045, 1.0, 8, 20), shell, pod);
-    boom.rotation.x = Math.PI / 2;
-
-    for (const fz of [0.55, -0.55]) {
-      const motor = new THREE.Group();
-      motor.position.set(0, 0, fz);
-      pod.add(motor);
-      const can = add(new THREE.CylinderGeometry(0.075, 0.085, 0.2, 32), dark, motor);
-      can.position.y = 0.05;
-      const cap = add(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 32), shellMid, motor);
-      cap.position.y = -0.06;
-      const band = add(new THREE.TorusGeometry(0.083, 0.008, 8, 32), purple, motor);
-      band.rotation.x = Math.PI / 2;
-      band.position.y = 0.0;
-      // red nav LED on the outward/front side
-      const led = add(new THREE.SphereGeometry(0.018, 12, 8), red, motor);
-      led.position.set(0, -0.02, fz > 0 ? 0.09 : -0.09);
-      leds.push(led);
-
-      // rotor
-      const rotor = new THREE.Group();
-      rotor.position.y = 0.17;
-      motor.add(rotor);
-      add(new THREE.CylinderGeometry(0.03, 0.03, 0.04, 16), dark, rotor);
-      for (const b of [0, Math.PI]) {
-        const bladeGeo = new THREE.BoxGeometry(0.62, 0.008, 0.06);
-        bladeGeo.translate(0.31, 0, 0);
-        // slight taper towards tip
-        const p = bladeGeo.attributes.position as THREE.BufferAttribute;
-        for (let i = 0; i < p.count; i++) {
-          const x = p.getX(i);
-          p.setZ(i, p.getZ(i) * (1 - (x / 0.62) * 0.55));
-          p.setY(i, p.getY(i) + (x / 0.62) * 0.02);
-        }
-        bladeGeo.computeVertexNormals();
-        const bl = add(bladeGeo, blade, rotor);
-        bl.rotation.y = b;
-        bl.rotation.x = 0.08 * (b === 0 ? 1 : -1);
+  // ---------- stage 2: twin booms with 4 lift rotors + arch tail
+  stage = 2;
+  const liftRotor = (parent: THREE.Object3D, dir: number) => {
+    const motor = new THREE.Group();
+    parent.add(motor);
+    add(new THREE.CylinderGeometry(0.075, 0.085, 0.18, 32), dark, motor).position.y = 0.06;
+    const band = add(new THREE.TorusGeometry(0.083, 0.008, 8, 32), purple, motor);
+    band.rotation.x = Math.PI / 2;
+    const rotor = new THREE.Group();
+    rotor.position.y = 0.17;
+    motor.add(rotor);
+    add(new THREE.CylinderGeometry(0.03, 0.03, 0.04, 16), dark, rotor);
+    for (const bAng of [0, Math.PI]) {
+      const bladeGeo = new THREE.BoxGeometry(0.66, 0.008, 0.065);
+      bladeGeo.translate(0.33, 0, 0);
+      const pp = bladeGeo.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < pp.count; i++) {
+        const x = pp.getX(i);
+        pp.setZ(i, pp.getZ(i) * (1 - (x / 0.66) * 0.55));
+        pp.setY(i, pp.getY(i) + (x / 0.66) * 0.02);
       }
-      rotor.rotation.y = Math.random() * Math.PI;
-      rotor.userData.dir = (s * (fz > 0 ? 1 : -1)) as number;
-      rotors.push(rotor);
-
-      const disc = add(new THREE.CircleGeometry(0.64, 48), blurMat, motor);
-      disc.rotation.x = -Math.PI / 2;
-      disc.position.y = 0.18;
-      disc.castShadow = false;
-      blurDiscs.push(disc);
+      bladeGeo.computeVertexNormals();
+      const bl = add(bladeGeo, blade, rotor);
+      bl.rotation.y = bAng;
+      bl.rotation.x = 0.08 * (bAng === 0 ? 1 : -1);
+    }
+    rotor.rotation.y = Math.random() * Math.PI;
+    rotor.userData.dir = dir;
+    rotors.push(rotor);
+    const disc = add(new THREE.CircleGeometry(0.68, 48), blurMat, motor);
+    disc.rotation.x = -Math.PI / 2;
+    disc.position.y = 0.18;
+    disc.castShadow = false;
+    blurDiscs.push(disc);
+    return motor;
+  };
+  for (const s of [-1, 1]) {
+    const boom = new THREE.Group();
+    boom.position.set(s * 1.25, 0.2, 0);
+    boom.userData.stage = 2;
+    root.add(boom);
+    const tube = add(new THREE.CapsuleGeometry(0.055, 2.7, 8, 20), shell, boom);
+    tube.rotation.x = Math.PI / 2;
+    tube.position.z = -0.25;
+    for (const fz of [0.95, -1.1]) {
+      const m = liftRotor(boom, s * (fz > 0 ? 1 : -1));
+      m.position.set(0, 0.02, fz);
     }
   }
+  // arch-shaped tail joining the boom ends over the pusher
+  add(
+    new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-1.25, 0.2, -1.55),
+        new THREE.Vector3(-0.95, 0.72, -1.62),
+        new THREE.Vector3(0, 0.98, -1.68),
+        new THREE.Vector3(0.95, 0.72, -1.62),
+        new THREE.Vector3(1.25, 0.2, -1.55),
+      ]),
+      80, 0.045, 14, false,
+    ),
+    shell,
+  );
+  const tailLed = add(new THREE.SphereGeometry(0.03, 12, 8), red);
+  tailLed.position.set(0, 1.02, -1.68);
+  leds.push(tailLed);
 
-  // ---------- gimbal dome under the nose
-  stage = 3;
-  const mount = add(new THREE.CylinderGeometry(0.06, 0.08, 0.12, 24), dark);
-  mount.position.set(0, -0.28, 0.28);
-  const dome = add(new THREE.SphereGeometry(0.16, 40, 28), shellMid);
-  dome.position.set(0, -0.42, 0.3);
-  const domeLens = add(new THREE.CircleGeometry(0.06, 32), glass);
-  domeLens.position.set(0, -0.42, 0.461);
-  // payload cassette (where the medical box clips in)
-  const cassette = add(new THREE.BoxGeometry(0.28, 0.14, 0.42, 4, 2, 4), dark);
-  cassette.position.set(0, -0.27, -0.2);
-
-  // ---------- landing legs: curved arches, black
-  for (const s of [-1, 1]) {
-    const legCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(s * 0.14, -0.16, 0),
-      new THREE.Vector3(s * 0.34, -0.36, 0),
-      new THREE.Vector3(s * 0.5, -0.62, 0),
-      new THREE.Vector3(s * 0.56, -0.86, 0),
-    ]);
-    add(new THREE.TubeGeometry(legCurve, 40, 0.026, 12, false), black);
-    const skid = add(new THREE.CapsuleGeometry(0.022, 0.5, 6, 12), black);
-    skid.rotation.x = Math.PI / 2;
-    skid.position.set(s * 0.56, -0.87, 0);
+  // rear pusher propeller at the end of the tail cone
+  const pusherHub = add(new THREE.CylinderGeometry(0.06, 0.08, 0.16, 24), dark);
+  pusherHub.rotation.x = Math.PI / 2;
+  pusherHub.position.set(0, 0.1, -1.38);
+  pusherHub.userData.stage = 2;
+  const pusher = new THREE.Group();
+  pusher.position.set(0, 0.1, -1.48);
+  pusher.userData.stage = 2;
+  root.add(pusher);
+  for (let k = 0; k < 3; k++) {
+    const g = new THREE.BoxGeometry(0.42, 0.05, 0.012);
+    g.translate(0.21, 0, 0);
+    const bl = add(g, blade, pusher);
+    bl.rotation.z = (k * Math.PI * 2) / 3;
+    bl.rotation.x = 0.35;
   }
+  pushers.push(pusher);
+
+  // ---------- stage 3: delivery capsule docked under the belly, on its cable
+  stage = 3;
+  const cable = add(new THREE.CylinderGeometry(0.006, 0.006, 0.22, 8), black);
+  cable.position.set(0, -0.37, 0.05);
+  const capsule = add(new THREE.CapsuleGeometry(0.13, 0.22, 10, 24), shell);
+  capsule.position.set(0, -0.6, 0.05);
+  const capBand = add(new THREE.TorusGeometry(0.133, 0.012, 10, 40), purple);
+  capBand.rotation.x = Math.PI / 2;
+  capBand.position.set(0, -0.6, 0.05);
+
+  // ---------- stage 4: accent lights
+  stage = 4;
+  const spine = add(new THREE.CapsuleGeometry(0.016, 0.9, 6, 12), purple);
+  spine.rotation.x = Math.PI / 2;
+  spine.position.set(0, 0.3, -0.2);
+  const noseLed = add(new THREE.SphereGeometry(0.016, 12, 8), purple);
+  noseLed.position.set(0, 0.08, 1.2);
+  const noseCam = add(new THREE.SphereGeometry(0.06, 24, 16), glass);
+  noseCam.position.set(0, -0.1, 1.16);
+  noseCam.userData.stage = 0;
 
   // centre the model around its visual middle
   root.position.y = 0.12;
@@ -244,6 +256,7 @@ export function buildDrone(): DroneRig {
   const update = (dt: number) => {
     tAcc += dt;
     for (const r of rotors) r.rotation.y += dt * (6 + 60 * spin) * (r.userData.dir as number);
+    for (const pr of pushers) pr.rotation.z += dt * (4 + 40 * spin);
     blurMat.opacity = 0.12 * spin;
     const blink = (Math.sin(tAcc * 5) + 1) / 2;
     red.emissiveIntensity = 0.8 + blink * 2.4;

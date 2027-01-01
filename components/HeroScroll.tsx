@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SITE } from '@/lib/site';
 import SplitText from './SplitText';
 
-const PARTS = ['Airframe', 'Wings', 'Rotor pods', 'Payload', 'Systems online'];
+const PARTS = ['Fuselage', 'Wing', 'Lift rotors + pusher', 'Delivery capsule', 'Systems online'];
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -171,6 +171,7 @@ export default function HeroScroll() {
         </div>
         {mode === '3d' && (
           <ol className={`hero-hud ${built >= PARTS.length - 1 ? 'is-done' : ''}`} aria-hidden style={{ opacity: 1 - clamp(progress * 5) }}>
+            <li className="hero-hud-name">HATZE D1 · R07</li>
             {PARTS.map((p, i) => (
               <li key={p} className={i <= built ? 'is-on' : ''}><span>0{i + 1}</span>{p}</li>
             ))}
