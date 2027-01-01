@@ -4,18 +4,12 @@ import Reveal from '@/components/Reveal';
 import SplitText from '@/components/SplitText';
 import { IconCheck } from '@/components/Icons';
 import { SIMULATOR } from '@/lib/site';
+import { AEROSIM } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Drone Simulator — ₹999',
-  description: 'The Hovernest drone simulator: learn to fly and plan drone missions on your computer. One-time price ₹999.',
+  title: 'Hovernest AeroSim: RC flight simulator for Windows — ₹999',
+  description: 'Learn to fly RC drones and aeroplanes on your PC. 11 aircraft, guided lessons, scored missions, real flight physics and FlySky FS-SM600 support. ₹999, one time.',
 };
-
-const INCLUDED = [
-  'One-time payment, no subscription',
-  'Runs on your own computer',
-  'Built by the team behind HATZE D1',
-  'Updates as new features are added',
-];
 
 function isEmbed(url: string) {
   return /youtube\.com|youtu\.be|vimeo\.com|loom\.com/.test(url);
@@ -37,27 +31,65 @@ export default function SimulatorPage() {
         <div className="ihero-bg" aria-hidden />
         <div className="wrap ihero-grid">
           <div className="ihero-copy">
-            <p className="eyebrow eyebrow--light">Hovernest simulator{live ? '' : ' · Coming soon'}</p>
-            <SplitText as="h1" className="mega mega--xl mega--light">Fly it first.<br /><span className="grad">On your screen.</span></SplitText>
-            <p className="hero-sub ihero-lead">The Hovernest drone simulator lets you learn to fly and plan drone missions on your computer, before you touch real hardware.</p>
+            <p className="eyebrow eyebrow--light">Hovernest AeroSim · Windows 11{live ? '' : ' · Coming soon'}</p>
+            <SplitText as="h1" className="mega mega--xl mega--light">Fly virtually.<br /><span className="grad">Master reality.</span></SplitText>
+            <p className="hero-sub ihero-lead">{AEROSIM.lead}</p>
             <div className="btn-row">
               <Cta className="btn btn--light btn--lg" />
-              <a href="#pricing" className="btn btn--ghost-light">See pricing</a>
+              <a href="#pricing" className="btn btn--ghost-light">{SIMULATOR.price} · See pricing</a>
             </div>
           </div>
           <div className="ihero-media">
             <div className="sim-preview">
               {SIMULATOR.video ? (
                 isEmbed(SIMULATOR.video)
-                  ? <iframe src={SIMULATOR.video} title="Simulator preview" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+                  ? <iframe src={SIMULATOR.video} title="AeroSim preview" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
                   : <video src={SIMULATOR.video} controls playsInline preload="metadata" />
               ) : (
                 <div className="sim-preview-empty">
-                  <span className="sim-preview-k">Simulator preview</span>
+                  <span className="sim-preview-k">AeroSim preview</span>
                   <span>Coming soon</span>
                 </div>
               )}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--cream">
+        <div className="wrap">
+          <Reveal className="sec-head">
+            <p className="eyebrow">What it is</p>
+            <SplitText as="h2" className="mega">Crash for free.<br />Then fly for real.</SplitText>
+            <p className="body-l">{AEROSIM.intro}</p>
+          </Reveal>
+          <div className="cards3">
+            {AEROSIM.fleet.map((f, i) => (
+              <Reveal key={f.t} className="card sim-fleet" delay={i * 80}>
+                <span className="sim-fleet-n">{f.n}</span>
+                <h3>{f.t}</h3>
+                <p>{f.d}</p>
+              </Reveal>
+            ))}
+          </div>
+          <p className="sim-fleet-total">11 aircraft to fly.</p>
+        </div>
+      </section>
+
+      <section className="section section--white">
+        <div className="wrap">
+          <Reveal className="sec-head">
+            <p className="eyebrow">Features</p>
+            <SplitText as="h2" className="mega">Everything you need<br />to learn to fly.</SplitText>
+          </Reveal>
+          <div className="cards4">
+            {AEROSIM.features.map((f, i) => (
+              <Reveal key={f.t} className="card sim-feat" delay={i * 70}>
+                <span className="card-n">0{i + 1}</span>
+                <h3>{f.t}</h3>
+                <ul>{f.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -68,8 +100,9 @@ export default function SimulatorPage() {
             <p className="eyebrow eyebrow--light">Pricing</p>
             <SplitText as="h2" className="mega mega--light">One price. {SIMULATOR.price}.</SplitText>
             <ul className="checks">
-              {INCLUDED.map((i) => <li key={i}><IconCheck /> {i}</li>)}
+              {AEROSIM.included.map((i) => <li key={i}><IconCheck /> {i}</li>)}
             </ul>
+            <p className="sim-spec"><b>Tested on</b> {AEROSIM.tested}</p>
           </Reveal>
           <Reveal className="enroll-card" delay={120}>
             <span className="enroll-price">{SIMULATOR.price}</span>
@@ -78,6 +111,7 @@ export default function SimulatorPage() {
             <p className="enroll-fine">
               {live ? 'Opens the secure payment page.' : 'Not on sale yet. Leave your details and we will email you when it launches.'}
             </p>
+            <p className="enroll-fine">{AEROSIM.fine}</p>
           </Reveal>
         </div>
       </section>

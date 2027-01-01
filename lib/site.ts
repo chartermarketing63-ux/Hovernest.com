@@ -49,7 +49,7 @@ export const INTERNSHIP_VIDEO = {
 //  - buyUrl: a Razorpay / Zoho payment link. Empty = the button collects early-access requests instead.
 //  - video: an .mp4 in /public/video/ or a YouTube/Vimeo embed URL. Empty = a "preview coming soon" panel.
 export const SIMULATOR = {
-  name: 'Hovernest Drone Simulator',
+  name: 'Hovernest AeroSim',
   price: '₹999',
   buyUrl: process.env.NEXT_PUBLIC_SIMULATOR_BUY_URL || '',
   video: process.env.NEXT_PUBLIC_SIMULATOR_VIDEO || '',

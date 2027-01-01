@@ -818,3 +818,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sim-preview-empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 6px; color: rgba(247, 244, 232, 0.6); font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; background-image: linear-gradient(rgba(247,244,232,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(247,244,232,0.06) 1px, transparent 1px); background-size: 40px 40px; }
 .sim-preview-k { font-family: var(--mega); font-size: var(--step-3); letter-spacing: 0.02em; color: var(--cream); }
 .sim-hero { padding-bottom: clamp(80px, 9vw, 120px); }
+.sim-fleet-n { font-family: var(--mega); font-size: var(--step-6); line-height: 1; color: var(--accent); }
+.sim-fleet h3 { margin-top: var(--space-2); }
+.sim-fleet-total { margin-top: var(--space-4); font-family: var(--mega); text-transform: uppercase; font-size: var(--step-3); letter-spacing: 0.015em; }
+.sim-feat ul { display: grid; gap: 10px; }
+.sim-feat li { position: relative; padding-left: 16px; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.sim-feat li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.sim-spec { margin-top: var(--space-4); font-size: var(--step--1); color: rgba(247, 244, 232, 0.6); }
+.sim-spec b { color: var(--cream); font-weight: 600; margin-right: 6px; }
+.sim-fleet { background: var(--white); border: 1px solid var(--line); }
+.sim-hero .sec-head .body-l, .section .sec-head .body-l { max-width: 52ch; }

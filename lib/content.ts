@@ -232,3 +232,24 @@ export const LEGAL: Record<string, { title: string; sub: string; sections: [stri
     ],
   },
 };
+
+// HOVERNEST AEROSIM (the ₹999 simulator). Keep aircraft names generic: no trademarked model names.
+export const AEROSIM = {
+  tagline: 'Fly virtually. Master reality.',
+  lead: 'Learn to fly RC drones and aeroplanes on your PC, before you risk the real thing.',
+  intro: 'HOVERNEST AEROSIM is a radio-control flight simulator for Windows 11. Every aircraft moves through simulated physics: motor thrust, wind, battery drain, ground effect and wing stall. Crash as often as you like, press reset and fly again.',
+  fleet: [
+    { n: '5', t: 'Drones', d: 'Training quad, camera drone, FPV racer, agricultural sprayer and heavy-lift hexacopter.' },
+    { n: '5', t: 'Aeroplanes', d: 'An easy trainer, a classic tail-dragger, two wartime fighters and an aerobatic monoplane.' },
+    { n: '1', t: 'HATZE D1', d: 'Our delivery VTOL: take off vertically, change to winged flight and release the delivery pod.' },
+  ],
+  features: [
+    { t: 'Learn step by step', items: ['Five guided lessons, from your first take-off to a figure of eight', 'Five scored missions, including precision landing, a gate race and crosswind flying', 'Angle, Rate and Acro flight modes'] },
+    { t: 'Fly your way', items: ['Designed for the FlySky FS-SM600 USB transmitter, with guided calibration', 'Use your sticks for the menus too, or fly with the keyboard', 'Chase, pilot, FPV and orbit cameras'] },
+    { t: 'A world worth flying in', items: ['Mountain airfield with forest, lake, runway and live clouds', 'Six weather settings, from a calm morning to strong gusts'] },
+    { t: 'Build and tune', items: ['Change propellers, motors, battery and weight, and see the estimated effect at once', 'Adjust the flight controller yourself', 'Record flights and export the data'] },
+  ],
+  included: ['One-time payment, no subscription', '11 aircraft, 5 guided lessons, 5 scored missions', 'Windows 11 (64-bit)', 'Your flights stay on your computer'],
+  tested: 'Windows 11 (64-bit), NVIDIA RTX 2050 4 GB, 16 GB RAM',
+  fine: 'Performance figures are estimates, not manufacturer data. The simulator does not replace certified flight training.',
+};
