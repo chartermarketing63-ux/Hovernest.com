@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import DroneViewer from '@/components/DroneViewer';
 import Reveal from '@/components/Reveal';
 import { HATZE, HERO_SPECS, NEUROFC, PATHWAY, PRODUCTS, COMPLIANCE } from '@/lib/content';
 import SplitText from '@/components/SplitText';
@@ -18,9 +17,9 @@ export default function TechnologyPage() {
         <div className="wrap thero-head">
           <p className="eyebrow eyebrow--light">Technology · {HATZE.name} {HATZE.version}</p>
           <SplitText as="h1" className="mega mega--xxl mega--light">Meet HATZE D1.</SplitText>
-          <p className="body-l body--light">Our own winged delivery drone. Four lift rotors, a rear pusher and an arch tail. It lowers a capsule on a cable, so it never has to land. Drag to look around it.</p>
+          <p className="body-l body--light">Our own winged delivery drone. Four lift rotors, a rear pusher and an arch tail. It lowers a capsule on a cable, so it never has to land.</p>
         </div>
-        <DroneViewer />
+        <div className="wrap showcase-hero thero-img"><img src="/hatze/studio-hd.webp" alt="HATZE D1 concept render with its delivery capsule" /></div>
         <div className="wrap">
           <ul className="specs specs--hero">
             {HERO_SPECS.map((s) => <li key={s.l}><b>{s.v}<small>{s.u}</small></b><span>{s.l}</span></li>)}

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import HeroScroll from '@/components/HeroScroll';
+import HatzeShowcase from '@/components/HatzeShowcase';
 import Kinetic from '@/components/Kinetic';
 import PinnedStories from '@/components/PinnedStories';
 import LogoStrip from '@/components/LogoStrip';
@@ -14,14 +14,12 @@ import { IconArrow } from '@/components/Icons';
 import { USE_CASES, NEUROFC, HERO_SPECS, HATZE, ARTICLE } from '@/lib/content';
 import SplitText from '@/components/SplitText';
 import VideoHero from '@/components/VideoHero';
-import PodReveal from '@/components/PodReveal';
 
 export default function Home() {
   return (
     <>
       <VideoHero />
-      <HeroScroll />
-      <PodReveal />
+      <HatzeShowcase />
 
       <div className="arch" aria-hidden />
       <Kinetic
