@@ -148,8 +148,8 @@ export default function HeroScroll() {
         {mode !== '3d' && (
           <div ref={stillRef} className={`hero-still ${mode === 'pending' ? 'is-pending' : ''}`} aria-hidden>
             <picture>
-              <source srcSet="/img/drone-still.webp" type="image/webp" />
-              <img src="/img/drone-still.jpg" alt="" />
+              <source srcSet="/hatze/studio.webp" type="image/webp" />
+              <img src="/hatze/studio.jpg" alt="" />
             </picture>
           </div>
         )}

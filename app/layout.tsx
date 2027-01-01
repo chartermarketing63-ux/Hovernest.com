@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Hovernest — Drone delivery, built for India',
     description: "Our goal is to become India's largest drone delivery partner by 2030.",
-    images: ['/img/drone-still.jpg'],
+    images: ['/hatze/studio.jpg'],
     type: 'website',
   },
 };

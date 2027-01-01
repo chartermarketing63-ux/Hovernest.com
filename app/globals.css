@@ -747,3 +747,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .specs-note { flex-basis: 100%; margin-top: 14px; font-size: var(--step--1); color: rgba(247, 244, 232, 0.55); max-width: 60ch; }
 .hero-hud .hero-hud-name { color: var(--cream); opacity: 1; transform: none; font-family: var(--mega); font-size: 15px; letter-spacing: 0.06em; margin-bottom: 4px; }
 .hero-hud .hero-hud-name::after { display: none; }
+
+/* ---------- HATZE D1 film */
+.film { background: var(--ink, #14130f); color: var(--cream); padding: clamp(80px, 11vw, 160px) 0; }
+.film-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-3, 20px); margin-bottom: clamp(36px, 5vw, 64px); }
+.film-body { max-width: 52ch; }
+.film-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: #000; box-shadow: 0 40px 120px -40px color-mix(in srgb, var(--accent) 45%, transparent); }
+.film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-play { position: absolute; left: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px 10px 10px; border: 0; border-radius: 999px; background: rgba(20, 19, 15, 0.62); backdrop-filter: blur(10px); color: #fff; font: inherit; font-weight: 600; font-size: 14.5px; cursor: pointer; transition: transform 0.3s var(--ease), background 0.3s; }
+.film-play:hover { transform: translateY(-2px); background: rgba(20, 19, 15, 0.8); }
+.film-play-dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--accent); }
+.film-play-dot svg { width: 18px; height: 18px; margin-left: 2px; }
+.film-note { margin-top: 16px; font-size: var(--step--1); color: rgba(247, 244, 232, 0.5); text-align: center; }
+@media (max-width: 640px) { .film-play { left: 12px; bottom: 12px; font-size: 13px; } .film-play-dot { width: 32px; height: 32px; } }
+
+/* product card without a photo */
+.product-media--blank { display: grid; place-items: center; background: radial-gradient(120% 90% at 30% 20%, var(--accent-soft, #ece6fd), transparent 60%), var(--cream); }
+.product-media--blank span { font-family: var(--mega); font-size: clamp(38px, 4.4vw, 64px); letter-spacing: 0.02em; color: color-mix(in srgb, var(--accent) 35%, transparent); }

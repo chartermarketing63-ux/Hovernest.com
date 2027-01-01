@@ -72,8 +72,8 @@ export default function DroneViewer() {
     <div className={`viewer ${mode === '3d' ? 'is-3d' : ''}`}>
       {mode !== '3d' && (
         <picture className="viewer-still">
-          <source srcSet="/img/drone-still.webp" type="image/webp" />
-          <img src="/img/drone-still.jpg" alt="The Hovernest delivery drone, front view" />
+          <source srcSet="/hatze/studio.webp" type="image/webp" />
+          <img src="/hatze/studio.jpg" alt="HATZE D1 concept render" />
         </picture>
       )}
       <canvas ref={canvasRef} className="viewer-canvas" aria-label="Interactive 3D model of the Hovernest drone. Drag to rotate." />

@@ -4,6 +4,7 @@ import DroneViewer from '@/components/DroneViewer';
 import Reveal from '@/components/Reveal';
 import { HATZE, HERO_SPECS, NEUROFC, PATHWAY, PRODUCTS, COMPLIANCE } from '@/lib/content';
 import SplitText from '@/components/SplitText';
+import HatzeFilm from '@/components/HatzeFilm';
 
 export const metadata: Metadata = {
   title: 'Technology',
@@ -28,6 +29,8 @@ export default function TechnologyPage() {
         </div>
       </section>
 
+      <HatzeFilm eyebrow="See it in motion" title="Precision in every delivery." />
+
       <section className="section section--cream">
         <div className="wrap nfc">
           <Reveal className="nfc-copy">
@@ -50,7 +53,7 @@ export default function TechnologyPage() {
           <div className="products">
             {PRODUCTS.map((p, i) => (
               <Reveal key={p.id} as="article" className="product" delay={(i % 2) * 80}>
-                <div className="product-media"><img src={p.image} alt={p.name} loading="lazy" /></div>
+                <div className={`product-media ${p.image ? '' : 'product-media--blank'}`}>{p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : <span aria-hidden>{p.code}</span>}</div>
                 <div className="product-body">
                   <div className="product-meta"><span>{p.code}</span><span className={`tag ${p.status === 'Available' ? 'tag--ok' : ''}`}>{p.status}</span></div>
                   <h3 className="mega mega--sm">{p.name}</h3>

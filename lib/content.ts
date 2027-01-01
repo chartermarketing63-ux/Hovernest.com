@@ -12,20 +12,20 @@ export const USE_CASES = [
   {
     title: ['Medicine', 'when it matters'],
     body: 'Our flagship VTOL use case: long-range, autonomous delivery of blood, vaccines and medicines for healthcare operations.',
-    image: '/images/site/medical_delivery.webp',
-    alt: 'Hovernest VTOL carrying a medical payload over hills',
+    image: '/hatze/cruise.webp',
+    alt: 'HATZE D1 concept render cruising over a city',
   },
   {
     title: ['Fields,', 'sprayed smarter'],
     body: 'Precision spraying, crop monitoring and variable-rate application over complex terrain.',
-    image: '/images/site/agri_drone.webp',
-    alt: 'Hovernest agriculture drone spraying a paddy field',
+    image: '/hatze/city.webp',
+    alt: 'HATZE D1 concept render flying over city streets',
   },
   {
     title: ['Inspection', 'at full speed'],
     body: 'High-speed FPV operations for industrial inspection, search and rescue, and reconnaissance.',
-    image: '/images/site/fpv_inspection.webp',
-    alt: 'Hovernest FPV inspection drone',
+    image: '/hatze/capsule.webp',
+    alt: 'HATZE D1 concept render with its delivery capsule',
   },
 ];
 
@@ -33,12 +33,12 @@ export const COMMITMENTS = [
   {
     title: 'Autonomous.',
     body: 'AI-native VTOL systems that sense, plan and adapt, reducing human dependency in complex logistics environments.',
-    image: '/images/site/vtol_flight.webp',
+    image: '/hatze/studio.webp',
   },
   {
     title: 'Accessible.',
     body: 'Deployable in remote terrain, high-altitude corridors and underserved infrastructure zones with minimal ground setup.',
-    image: '/images/site/landing_pad.webp',
+    image: '/hatze/detail.webp',
   },
   {
     title: 'Safe.',
@@ -92,7 +92,7 @@ export type Product = {
   desc: string;
   specs: [string, string][];
   features: string[];
-  image: string;
+  image?: string;
 };
 
 export const PRODUCTS: Product[] = [
@@ -102,7 +102,6 @@ export const PRODUCTS: Product[] = [
     desc: 'Vertical takeoff and landing, efficient fixed-wing forward flight and autonomous waypoint navigation.',
     specs: [['Wingspan', '1.8 – 2.5 m'], ['Payload', '2–5 kg'], ['Flight time', '90–150 min'], ['Range', '50–120 km'], ['Cruise speed', '60–100 km/h']],
     features: ['Hybrid propulsion system', 'Modular payload bay', 'AI-assisted flight stabilisation', 'Carbon fibre airframe, BLDC motors + ESC', 'PX4 / Ardupilot compatible; NeuroFC ready', 'DGCA compliance-ready; BVLOS capable (testing phase)'],
-    image: '/images/site/vtol_flight.webp',
   },
   {
     id: 'survey', code: 'SPEC-02', status: 'Pre-order', name: 'Fixed-Wing Survey Drone',
@@ -110,7 +109,6 @@ export const PRODUCTS: Product[] = [
     desc: 'For land surveying, agriculture mapping and GIS data collection with autonomous mission planning.',
     specs: [['Flight time', '120–180 min'], ['Range', '100+ km'], ['Payload', 'High-res RGB / multispectral']],
     features: ['Long endurance', 'Mapping-grade accuracy', 'Autonomous waypoint navigation', 'Autonomous mission planning'],
-    image: '/images/site/fixed_wing_survey.webp',
   },
   {
     id: 'agri', code: 'SPEC-03', status: 'Available', name: 'Precision Agriculture Drone',
@@ -118,7 +116,6 @@ export const PRODUCTS: Product[] = [
     desc: 'Fertiliser spraying, pesticide application and crop monitoring over high-throughput routes.',
     specs: [['Tank', '10–20 L'], ['Coverage', '10–15 acres/hr'], ['Flight time', '20–40 min']],
     features: ['Smart spraying system', 'Variable rate application', 'Terrain following'],
-    image: '/images/site/agri_drone.webp',
   },
   {
     id: 'fpv', code: 'SPEC-04', status: 'Available', name: 'FPV Racing / Inspection Drone',
@@ -126,7 +123,6 @@ export const PRODUCTS: Product[] = [
     desc: 'Industrial inspection, search and rescue, and training missions with low-latency video.',
     specs: [['Speed', '120–180 km/h'], ['Flight time', '10–20 min'], ['Camera', 'HD FPV + optional thermal']],
     features: ['High agility', 'Real-time video transmission', 'Modular frame', 'Compact design'],
-    image: '/images/site/fpv_inspection.webp',
   },
   {
     id: 'neurofc', code: 'SPEC-05', status: 'Available', name: 'NeuroFC Ground Controller',
@@ -165,14 +161,14 @@ export const TEAM = [
 ];
 
 export const GALLERY = [
-  { src: '/images/site/vtol_flight.webp', k: 'Long-range corridor operations', t: 'Hovernest VTOL in flight', l: 'Chennai, India' },
-  { src: '/images/site/medical_delivery.webp', k: 'Cold-chain medical kit', t: 'Emergency medical delivery', l: 'Tamil Nadu corridors' },
-  { src: '/images/site/agri_drone.webp', k: 'Multispectral payload', t: 'Crop monitoring in action', l: 'Delta farmlands' },
-  { src: '/images/site/fpv_inspection.webp', k: 'Thermal + HD FPV', t: 'Industrial facility inspection', l: 'Urban utility sites' },
+  { src: '/hatze/studio.webp', k: 'Concept render', t: 'HATZE D1 with its delivery capsule', l: 'Design R07' },
+  { src: '/hatze/cruise.webp', k: 'Concept render', t: 'Forward flight on the wing', l: 'HATZE D1 film' },
+  { src: '/hatze/city.webp', k: 'Concept render', t: 'Over an Indian city', l: 'HATZE D1 film' },
+  { src: '/hatze/capsule.webp', k: 'Concept render', t: 'Drone and capsule', l: 'HATZE D1 film' },
   { src: '/images/site/neurofc_board.webp', k: 'Edge AI flight controller', t: 'NeuroFC board assembly', l: 'Hovernest R&D' },
   { src: '/images/site/planning_room.webp', k: 'Telemetry operations', t: 'Mission planning room', l: 'Chennai HQ' },
-  { src: '/images/site/fixed_wing_survey.webp', k: 'Mapping-grade accuracy', t: 'Fixed-wing survey launch', l: 'Survey corridor' },
-  { src: '/images/site/landing_pad.webp', k: 'Autonomous approach', t: 'Landing pad operations', l: 'Hospital network site' },
+  { src: '/hatze/detail.webp', k: 'Concept render', t: 'The arch tail', l: 'HATZE D1 film' },
+  { src: '/hatze/logo.webp', k: 'Concept render', t: 'HATZE D1 by Hovernest', l: 'HATZE D1 film' },
 ];
 
 export const CAREERS = {

@@ -13,6 +13,7 @@ import EnrollButton from '@/components/EnrollButton';
 import { IconArrow } from '@/components/Icons';
 import { USE_CASES, NEUROFC, HERO_SPECS, HATZE, ARTICLE } from '@/lib/content';
 import SplitText from '@/components/SplitText';
+import HatzeFilm from '@/components/HatzeFilm';
 
 export default function Home() {
   return (
@@ -22,11 +23,17 @@ export default function Home() {
       <div className="arch" aria-hidden />
       <Kinetic
         lines={[
-          ['Delivery', 'that', { img: '/images/site/medical_delivery.webp', alt: '' }],
+          ['Delivery', 'that', { img: '/hatze/city.webp', alt: '' }],
           ['reaches', 'every'],
-          [{ img: '/images/site/landing_pad.webp', alt: '' }, 'corner', 'of'],
+          [{ img: '/hatze/capsule.webp', alt: '' }, 'corner', 'of'],
           ['India.'],
         ]}
+      />
+
+      <HatzeFilm
+        eyebrow="HATZE D1 · by Hovernest"
+        title="Meet HATZE D1."
+        body="Engineered with purpose. It rises vertically, cruises on a wing, and lowers your parcel on a cable, so it never has to land."
       />
 
       <PinnedStories eyebrow="One architecture. Every frontier." stories={USE_CASES} />
