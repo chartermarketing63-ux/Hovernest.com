@@ -233,7 +233,7 @@ export const LEGAL: Record<string, { title: string; sub: string; sections: [stri
   },
 };
 
-// HOVERNEST AEROSIM (the ₹999 simulator). Keep aircraft names generic: no trademarked model names.
+// HOVERNEST AEROSIM (free simulator). Keep aircraft names generic: no trademarked model names.
 export const AEROSIM = {
   tagline: 'Fly virtually. Master reality.',
   lead: 'Learn to fly RC drones and aeroplanes on your PC, before you risk the real thing.',
@@ -249,7 +249,7 @@ export const AEROSIM = {
     { t: 'A world worth flying in', items: ['Mountain airfield with forest, lake, runway and live clouds', 'Six weather settings, from a calm morning to strong gusts'] },
     { t: 'Build and tune', items: ['Change propellers, motors, battery and weight, and see the estimated effect at once', 'Adjust the flight controller yourself', 'Record flights and export the data'] },
   ],
-  included: ['One-time payment, no subscription', '11 aircraft, 5 guided lessons, 5 scored missions', 'Windows 11 (64-bit)', 'Your flights stay on your computer'],
+  included: ['Free to download, no payment', '11 aircraft, 5 guided lessons, 5 scored missions', 'Windows 11 (64-bit)', 'Your flights stay on your computer'],
   tested: 'Windows 11 (64-bit), NVIDIA RTX 2050 4 GB, 16 GB RAM',
   fine: 'Performance figures are estimates, not manufacturer data. The simulator does not replace certified flight training.',
 };

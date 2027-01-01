@@ -45,13 +45,14 @@ export const INTERNSHIP_VIDEO = {
   poster: '/creatives/lab-dark.webp',
 };
 
-// Hovernest drone simulator (paid). Files, video and payment link come later:
-//  - buyUrl: a Razorpay / Zoho payment link. Empty = the button collects early-access requests instead.
+// HOVERNEST AEROSIM: free download, gated by a short form (details are emailed to SITE.email).
+//  - downloadUrl: link to the installer (e.g. a Google Drive / GitHub release / R2 link).
+//    Empty = after the form, people are told we'll email the download link when it's ready.
 //  - video: an .mp4 in /public/video/ or a YouTube/Vimeo embed URL. Empty = a "preview coming soon" panel.
 export const SIMULATOR = {
   name: 'Hovernest AeroSim',
-  price: '₹999',
-  buyUrl: process.env.NEXT_PUBLIC_SIMULATOR_BUY_URL || '',
+  price: 'Free',
+  downloadUrl: process.env.NEXT_PUBLIC_SIMULATOR_DOWNLOAD_URL || '',
   video: process.env.NEXT_PUBLIC_SIMULATOR_VIDEO || '',
 };
 
