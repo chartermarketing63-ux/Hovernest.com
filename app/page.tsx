@@ -13,12 +13,15 @@ import EnrollButton from '@/components/EnrollButton';
 import { IconArrow } from '@/components/Icons';
 import { USE_CASES, NEUROFC, HERO_SPECS, HATZE, ARTICLE } from '@/lib/content';
 import SplitText from '@/components/SplitText';
-import HatzeFilm from '@/components/HatzeFilm';
+import VideoHero from '@/components/VideoHero';
+import PodReveal from '@/components/PodReveal';
 
 export default function Home() {
   return (
     <>
+      <VideoHero />
       <HeroScroll />
+      <PodReveal />
 
       <div className="arch" aria-hidden />
       <Kinetic
@@ -30,11 +33,6 @@ export default function Home() {
         ]}
       />
 
-      <HatzeFilm
-        eyebrow="HATZE D1 · by Hovernest"
-        title="Meet HATZE D1."
-        body="Engineered with purpose. It rises vertically, cruises on a wing, and lowers your parcel on a cable, so it never has to land."
-      />
 
       <PinnedStories eyebrow="One architecture. Every frontier." stories={USE_CASES} />
 

@@ -1,9 +1,6 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { SITE } from '@/lib/site';
-import SplitText from './SplitText';
 
 const PARTS = ['Fuselage', 'Wing', 'Lift rotors + pusher', 'Delivery capsule', 'Systems online'];
 
@@ -13,9 +10,9 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 // Drone keyframes across the hero scroll: [progress, rotY, rotX, x, y, cameraDist, roll]
 const KEYS: [number, number, number, number, number, number, number][] = [
-  [0.0, -0.5, 0.16, 1.45, 1.0, 12.5, 0],
-  [0.5, -1.3, 0.26, 0.6, 0.55, 9.2, 0.12],
-  [1.0, -2.45, 0.2, -0.9, 1.15, 10.5, -0.12],
+  [0.0, -0.55, 0.2, 1.1, 0.1, 13.5, 0],
+  [0.5, -1.5, 0.3, 0.5, -0.1, 11.2, 0.1],
+  [1.0, -2.6, 0.22, 0.2, 0.1, 12.2, -0.1],
 ];
 
 function sample(p: number) {
@@ -83,7 +80,8 @@ export default function HeroScroll() {
       setMode('3d');
       const { renderer, scene, camera, drone, holder, shadow } = stage;
       shadow.visible = false; // flying in open sky
-      let visible = true;
+      let visible = false;
+      let started = -1;
       const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
       io.observe(canvasRef.current);
       const ro = new ResizeObserver(stage.resize);
@@ -104,9 +102,10 @@ export default function HeroScroll() {
       let raf = 0;
       const loop = () => {
         raf = requestAnimationFrame(loop);
-        if (!visible) return;
         const dt = Math.min(clock.delta(), 0.05);
-        const t = clock.elapsed;
+        if (!visible) return;
+        if (started < 0) started = clock.elapsed;
+        const t = clock.elapsed - started;
         const target = sample(progressRef.current);
         for (let k = 1; k < cur.length; k++) cur[k] = lerp(cur[k], target[k], 1 - Math.pow(0.002, dt));
         const [, ry, rx, x, y, dist, roll] = cur;
@@ -139,10 +138,8 @@ export default function HeroScroll() {
     return () => { disposed = true; cleanup(); };
   }, []);
 
-  const second = clamp((progress - 0.35) / 0.2) * (1 - clamp((progress - 0.85) / 0.15));
-
   return (
-    <section ref={wrapRef} className="hero" data-nav-dark aria-label="Hovernest drone delivery">
+    <section ref={wrapRef} className="hero" data-nav-dark aria-label="HATZE D1 in 3D">
       <div className="hero-sticky">
         <div className="hero-sky" aria-hidden />
         {mode !== '3d' && (
@@ -155,19 +152,10 @@ export default function HeroScroll() {
         )}
         <canvas ref={canvasRef} className={`hero-canvas ${mode === '3d' ? 'is-on' : ''}`} aria-hidden />
 
-        <div className="hero-side" style={{ opacity: second, transform: `translateY(${(1 - second) * 30}px)` }} aria-hidden={second < 0.5}>
-          <p className="body-l body--light">Blood, vaccines and medicines, flown over traffic, hills and rivers. In minutes, not hours.</p>
-        </div>
-
-        <div className="wrap hero-copy" style={{ transform: `translateY(${-progress * 80}px)`, opacity: 1 - clamp((progress - 0.7) / 0.3) }}>
-          <SplitText as="h1" className="hero-title" immediate delay={mode === 'still' ? 100 : 1100}>Drone delivery,<br />built for India.</SplitText>
-          <div className="hero-foot">
-            <p className="hero-sub">{SITE.goal}</p>
-            <div className="btn-row">
-              <Link href="/partner" className="btn btn--light">Partner with Us</Link>
-              <Link href="/internship" className="btn btn--ghost-light">Explore Internships</Link>
-            </div>
-          </div>
+        <div className="wrap hero3d-head">
+          <p className="eyebrow eyebrow--light">HATZE D1 · R07 in 3D</p>
+          <h2 className="mega mega--light">Built to deliver.</h2>
+          <p className="body-s body--light">Scroll to fly around it. Four lift rotors, a rear pusher, the arch tail and the delivery capsule in its belly.</p>
         </div>
         {mode === '3d' && (
           <ol className={`hero-hud ${built >= PARTS.length - 1 ? 'is-done' : ''}`} aria-hidden style={{ opacity: 1 - clamp(progress * 5) }}>

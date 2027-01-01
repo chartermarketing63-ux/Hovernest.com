@@ -56,7 +56,7 @@ export function buildDrone(): DroneRig {
 
   // ---------- materials
   const shell = track(new THREE.MeshPhysicalMaterial({
-    color: 0xe9e9ea, roughness: 0.32, metalness: 0.0, clearcoat: 0.8, clearcoatRoughness: 0.25,
+    color: 0xdcdddf, roughness: 0.42, metalness: 0.0, clearcoat: 0.6, clearcoatRoughness: 0.3,
   }));
   const shellMid = track(new THREE.MeshPhysicalMaterial({
     color: 0xcfd0d3, roughness: 0.4, clearcoat: 0.5,
@@ -91,164 +91,220 @@ export function buildDrone(): DroneRig {
   const blurDiscs: THREE.Mesh[] = [];
   const pushers: THREE.Object3D[] = [];
 
-  // HATZE D1 (R07), approximated from the design brief until the real .glb lands:
-  // white winged VTOL, 3.0 m span, 4 lift rotors on two booms, rear pusher,
-  // arch-shaped tail, no landing legs, delivery capsule lowered on a cable.
+  // HATZE D1 (R07), modelled from the HATZE D1 film and design notes:
+  // bullet-nosed fuselage, high blended wing (3.0 m span), two booms with
+  // 4 lift rotors, ribbon arch tail, rear pusher, belly capsule. No legs.
+  const green = track(new THREE.MeshStandardMaterial({ color: 0x3dff9a, emissive: 0x2dff8a, emissiveIntensity: 1.6 }));
 
-  // ---------- stage 0: fuselage
-  const body = add(new THREE.SphereGeometry(1, 64, 48), shell);
-  body.scale.set(0.34, 0.3, 1.12);
-  body.position.set(0, 0, 0.1);
-  const tailCone = add(
-    taperedTube(
-      new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, 0.02, -0.55),
-        new THREE.Vector3(0, 0.06, -1.0),
-        new THREE.Vector3(0, 0.1, -1.3),
-      ]),
-      40, 0.27, (t) => 1 - t * 0.72, 1,
-    ),
-    shell,
-  );
-  tailCone.position.y = 0;
-  const canopy = add(new THREE.SphereGeometry(1, 48, 32), glass);
-  canopy.scale.set(0.2, 0.1, 0.34);
-  canopy.position.set(0, 0.2, 0.6);
-  const belly = add(new THREE.SphereGeometry(1, 48, 32), shellMid);
-  belly.scale.set(0.24, 0.12, 0.7);
-  belly.position.set(0, -0.2, 0.05);
+  // ---------- stage 0: fuselage (lathe profile, nose at +Z)
+  const prof: [number, number][] = [
+    [0, 1.62], [0.1, 1.6], [0.2, 1.52], [0.29, 1.36], [0.36, 1.12], [0.41, 0.8], [0.43, 0.4],
+    [0.43, 0.0], [0.41, -0.4], [0.35, -0.8], [0.26, -1.2], [0.17, -1.55], [0.1, -1.78], [0, -1.86],
+  ];
+  const lathe = new THREE.LatheGeometry(prof.map(([r, z]) => new THREE.Vector2(r, z)), 64);
+  lathe.rotateX(Math.PI / 2); // lathe axis Y -> Z
+  lathe.rotateZ(0);
+  // lathe maps profile y to -z after rotation; flip so the nose faces +Z
+  lathe.scale(1, 1, -1);
+  // slightly taller than wide, flatter belly
+  {
+    const pp = lathe.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pp.count; i++) {
+      const y = pp.getY(i);
+      pp.setX(i, pp.getX(i) * 0.9);
+      pp.setY(i, y > 0 ? y * 1.05 : y * 0.82);
+    }
+    lathe.computeVertexNormals();
+  }
+  const body = add(lathe, shell);
+  body.position.y = 0;
+  // nose visor slit
+  const visor = add(new THREE.CapsuleGeometry(0.035, 0.26, 6, 16), glass);
+  visor.rotation.z = Math.PI / 2;
+  visor.scale.set(1, 1, 0.5);
+  visor.position.set(0, 0.06, 1.5);
+  visor.rotation.x = -0.35;
+  // dorsal wing-root fairing that blends the wing into the body
+  const hump = add(new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), shell);
+  hump.scale.set(0.5, 0.2, 0.95);
+  hump.position.set(0, 0.24, -0.05);
 
-  // ---------- stage 1: high straight wing (3.0 m span) with small winglets
+  // ---------- stage 1: high wing, tapered airfoil, slight dihedral
   stage = 1;
+  const wingGeo = (span: number, root: number, tip: number, thick: number) => {
+    const sh = new THREE.Shape();
+    // airfoil in (chord c 0..1 from LE, thickness t)
+    const N = 18;
+    const up: [number, number][] = [];
+    for (let i = 0; i <= N; i++) {
+      const c = 1 - Math.cos((i / N) * Math.PI / 2);
+      const t = 0.6 * (0.2969 * Math.sqrt(c) - 0.126 * c - 0.3516 * c * c + 0.2843 * c ** 3 - 0.1036 * c ** 4);
+      up.push([c, t]);
+    }
+    sh.moveTo(0, 0);
+    up.forEach(([c, t]) => sh.lineTo(c, t));
+    [...up].reverse().forEach(([c, t]) => sh.lineTo(c, -t * 0.5));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: span, bevelEnabled: false, steps: 24 });
+    const pp = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pp.count; i++) {
+      const c = pp.getX(i), t = pp.getY(i), z = pp.getZ(i);
+      const f = z / span; // 0 root .. 1 tip
+      const chord = root + (tip - root) * f;
+      const le = 0.5 * root - 0.15 * f; // leading edge z, gentle sweep
+      pp.setXYZ(i, z, t * chord * thick / 0.18 + f * 0.12, le - c * chord);
+    }
+    g.computeVertexNormals();
+    return g;
+  };
   for (const s of [-1, 1]) {
-    const wing = add(
-      taperedTube(
-        new THREE.CatmullRomCurve3([
-          new THREE.Vector3(s * 0.15, 0.27, 0.12),
-          new THREE.Vector3(s * 1.6, 0.31, 0.06),
-          new THREE.Vector3(s * 3.0, 0.36, -0.02),
-        ]),
-        80, 0.3, (t) => 1 - t * 0.45, 0.16,
-      ),
-      shell,
-    );
-    wing.userData.stage = 1;
-    const tip = add(new THREE.BoxGeometry(0.03, 0.26, 0.32), shellMid);
-    tip.position.set(s * 3.02, 0.46, -0.04);
-    tip.rotation.z = s * -0.15;
-    const nav = add(new THREE.SphereGeometry(0.03, 12, 8), red);
-    nav.position.set(s * 3.03, 0.36, 0.1);
+    const w = add(wingGeo(2.95, 0.82, 0.3, 0.15), shell);
+    w.position.set(s * 0.05, 0.36, 0.1);
+    if (s < 0) w.scale.x = -1;
+    const nav = add(new THREE.SphereGeometry(0.035, 12, 8), s < 0 ? green : red);
+    nav.position.set(s * 3.0, 0.5, -0.05);
     leds.push(nav);
   }
 
-  // ---------- stage 2: twin booms with 4 lift rotors + arch tail
+  // ---------- stage 2: booms, lift rotors, ribbon arch, pusher
   stage = 2;
   const liftRotor = (parent: THREE.Object3D, dir: number) => {
     const motor = new THREE.Group();
     parent.add(motor);
-    add(new THREE.CylinderGeometry(0.075, 0.085, 0.18, 32), dark, motor).position.y = 0.06;
-    const band = add(new THREE.TorusGeometry(0.083, 0.008, 8, 32), purple, motor);
-    band.rotation.x = Math.PI / 2;
+    add(new THREE.CylinderGeometry(0.07, 0.09, 0.16, 32), shell, motor).position.y = 0.06;
+    add(new THREE.CylinderGeometry(0.055, 0.055, 0.06, 24), black, motor).position.y = 0.17;
     const rotor = new THREE.Group();
-    rotor.position.y = 0.17;
+    rotor.position.y = 0.22;
     motor.add(rotor);
-    add(new THREE.CylinderGeometry(0.03, 0.03, 0.04, 16), dark, rotor);
+    add(new THREE.SphereGeometry(0.035, 16, 8), black, rotor);
     for (const bAng of [0, Math.PI]) {
-      const bladeGeo = new THREE.BoxGeometry(0.66, 0.008, 0.065);
-      bladeGeo.translate(0.33, 0, 0);
+      const bladeGeo = new THREE.BoxGeometry(0.62, 0.01, 0.07);
+      bladeGeo.translate(0.31, 0, 0);
       const pp = bladeGeo.attributes.position as THREE.BufferAttribute;
       for (let i = 0; i < pp.count; i++) {
         const x = pp.getX(i);
-        pp.setZ(i, pp.getZ(i) * (1 - (x / 0.66) * 0.55));
-        pp.setY(i, pp.getY(i) + (x / 0.66) * 0.02);
+        pp.setZ(i, pp.getZ(i) * (1 - (x / 0.62) * 0.6) + (x / 0.62) * 0.015);
+        pp.setY(i, pp.getY(i) + (x / 0.62) * 0.02);
       }
       bladeGeo.computeVertexNormals();
-      const bl = add(bladeGeo, blade, rotor);
+      const bl = add(bladeGeo, black, rotor);
       bl.rotation.y = bAng;
-      bl.rotation.x = 0.08 * (bAng === 0 ? 1 : -1);
+      bl.rotation.x = 0.1 * (bAng === 0 ? 1 : -1);
     }
     rotor.rotation.y = Math.random() * Math.PI;
     rotor.userData.dir = dir;
     rotors.push(rotor);
-    const disc = add(new THREE.CircleGeometry(0.68, 48), blurMat, motor);
+    const disc = add(new THREE.CircleGeometry(0.64, 48), blurMat, motor);
     disc.rotation.x = -Math.PI / 2;
-    disc.position.y = 0.18;
+    disc.position.y = 0.23;
     disc.castShadow = false;
     blurDiscs.push(disc);
     return motor;
   };
+  const BX = 1.2, BY = 0.26, BF = 1.05, BR = -1.45;
   for (const s of [-1, 1]) {
     const boom = new THREE.Group();
-    boom.position.set(s * 1.25, 0.2, 0);
+    boom.position.set(s * BX, BY, 0);
     boom.userData.stage = 2;
     root.add(boom);
-    const tube = add(new THREE.CapsuleGeometry(0.055, 2.7, 8, 20), shell, boom);
+    const len = BF - BR;
+    const tube = add(new THREE.CapsuleGeometry(0.07, len, 8, 24), shell, boom);
     tube.rotation.x = Math.PI / 2;
-    tube.position.z = -0.25;
-    for (const fz of [0.95, -1.1]) {
-      const m = liftRotor(boom, s * (fz > 0 ? 1 : -1));
-      m.position.set(0, 0.02, fz);
-    }
+    tube.scale.set(1, 1, 1.25);
+    tube.position.z = (BF + BR) / 2;
+    const f = liftRotor(boom, s);
+    f.position.set(0, 0.02, BF);
+    const r = liftRotor(boom, -s);
+    r.position.set(0, 0.02, BR + 0.12);
   }
-  // arch-shaped tail joining the boom ends over the pusher
-  add(
-    new THREE.TubeGeometry(
-      new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-1.25, 0.2, -1.55),
-        new THREE.Vector3(-0.95, 0.72, -1.62),
-        new THREE.Vector3(0, 0.98, -1.68),
-        new THREE.Vector3(0.95, 0.72, -1.62),
-        new THREE.Vector3(1.25, 0.2, -1.55),
-      ]),
-      80, 0.045, 14, false,
-    ),
-    shell,
-  );
-  const tailLed = add(new THREE.SphereGeometry(0.03, 12, 8), red);
-  tailLed.position.set(0, 1.02, -1.68);
-  leds.push(tailLed);
-
-  // rear pusher propeller at the end of the tail cone
-  const pusherHub = add(new THREE.CylinderGeometry(0.06, 0.08, 0.16, 24), dark);
-  pusherHub.rotation.x = Math.PI / 2;
-  pusherHub.position.set(0, 0.1, -1.38);
-  pusherHub.userData.stage = 2;
+  // ribbon arch: rises from the rear of both booms in a tall rounded loop
+  {
+    const pts = [
+      new THREE.Vector3(-BX, BY + 0.05, BR - 0.05),
+      new THREE.Vector3(-BX * 1.04, BY + 0.42, BR - 0.16),
+      new THREE.Vector3(-BX * 0.9, BY + 0.82, BR - 0.28),
+      new THREE.Vector3(-BX * 0.5, BY + 1.02, BR - 0.34),
+      new THREE.Vector3(0, BY + 1.06, BR - 0.35),
+      new THREE.Vector3(BX * 0.5, BY + 1.02, BR - 0.34),
+      new THREE.Vector3(BX * 0.9, BY + 0.82, BR - 0.28),
+      new THREE.Vector3(BX * 1.04, BY + 0.42, BR - 0.16),
+      new THREE.Vector3(BX, BY + 0.05, BR - 0.05),
+    ];
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+    const seg = 160;
+    const g = new THREE.TubeGeometry(curve, seg, 0.028, 16, false);
+    // widen the tube fore-aft into a flat ribbon, broader at the feet
+    const pp = g.attributes.position as THREE.BufferAttribute;
+    const v = new THREE.Vector3();
+    for (let i = 0; i <= seg; i++) {
+      const c = curve.getPointAt(i / seg);
+      const foot = Math.pow(Math.abs(i / seg - 0.5) * 2, 3);
+      for (let j = 0; j < 17; j++) {
+        const idx = i * 17 + j;
+        v.fromBufferAttribute(pp, idx).sub(c);
+        v.z *= 5.5 + foot * 3;
+        v.add(c);
+        pp.setXYZ(idx, v.x, v.y, v.z);
+      }
+    }
+    g.computeVertexNormals();
+    add(g, shell);
+    const tl = add(new THREE.SphereGeometry(0.028, 12, 8), red);
+    tl.position.set(0, BY + 1.1, BR - 0.35);
+    leds.push(tl);
+  }
+  // rear pusher propeller at the tail of the fuselage
+  const pusherHub = add(new THREE.ConeGeometry(0.07, 0.16, 24), black);
+  pusherHub.rotation.x = -Math.PI / 2;
+  pusherHub.position.set(0, 0.02, -1.93);
   const pusher = new THREE.Group();
-  pusher.position.set(0, 0.1, -1.48);
+  pusher.position.set(0, 0.02, -1.9);
   pusher.userData.stage = 2;
   root.add(pusher);
-  for (let k = 0; k < 3; k++) {
-    const g = new THREE.BoxGeometry(0.42, 0.05, 0.012);
-    g.translate(0.21, 0, 0);
-    const bl = add(g, blade, pusher);
-    bl.rotation.z = (k * Math.PI * 2) / 3;
+  for (let k = 0; k < 2; k++) {
+    const g = new THREE.BoxGeometry(0.32, 0.05, 0.012);
+    g.translate(0.16, 0, 0);
+    const bl = add(g, black, pusher);
+    bl.rotation.z = k * Math.PI;
     bl.rotation.x = 0.35;
   }
   pushers.push(pusher);
 
-  // ---------- stage 3: delivery capsule docked under the belly, on its cable
+  // ---------- stage 3: delivery capsule docked in the belly
   stage = 3;
-  const cable = add(new THREE.CylinderGeometry(0.006, 0.006, 0.22, 8), black);
-  cable.position.set(0, -0.37, 0.05);
-  const capsule = add(new THREE.CapsuleGeometry(0.13, 0.22, 10, 24), shell);
-  capsule.position.set(0, -0.6, 0.05);
-  const capBand = add(new THREE.TorusGeometry(0.133, 0.012, 10, 40), purple);
-  capBand.rotation.x = Math.PI / 2;
-  capBand.position.set(0, -0.6, 0.05);
+  const capsule = new THREE.Group();
+  capsule.position.set(0, -0.44, 0.05);
+  capsule.userData.stage = 3;
+  root.add(capsule);
+  const pod = add(new THREE.CapsuleGeometry(0.2, 0.5, 12, 32), shell, capsule);
+  pod.rotation.x = Math.PI / 2;
+  pod.scale.set(1.05, 1, 0.92);
+  const podLine = add(new THREE.TorusGeometry(0.205, 0.006, 6, 48, Math.PI * 0.9), purple, capsule);
+  podLine.rotation.set(0, Math.PI / 2, Math.PI * 0.55);
+  podLine.scale.set(1, 1, 1);
+  const podStrip = add(new THREE.BoxGeometry(0.005, 0.012, 0.56), purple, capsule);
+  podStrip.position.set(0.212, -0.05, 0);
+  const podStrip2 = podStrip.clone(); podStrip2.position.x = -0.212; capsule.add(podStrip2);
+  for (const z of [0.3, -0.3]) {
+    const strap = add(new THREE.TorusGeometry(0.2, 0.014, 8, 40, Math.PI), black, capsule);
+    strap.rotation.set(0, 0, Math.PI);
+    strap.scale.set(1.05, 0.75, 2.2);
+    strap.position.set(0, -0.06, z);
+  }
 
   // ---------- stage 4: accent lights
   stage = 4;
-  const spine = add(new THREE.CapsuleGeometry(0.016, 0.9, 6, 12), purple);
-  spine.rotation.x = Math.PI / 2;
-  spine.position.set(0, 0.3, -0.2);
-  const noseLed = add(new THREE.SphereGeometry(0.016, 12, 8), purple);
-  noseLed.position.set(0, 0.08, 1.2);
-  const noseCam = add(new THREE.SphereGeometry(0.06, 24, 16), glass);
-  noseCam.position.set(0, -0.1, 1.16);
-  noseCam.userData.stage = 0;
+  const belly = add(new THREE.CapsuleGeometry(0.008, 0.9, 4, 8), purple);
+  belly.rotation.x = Math.PI / 2;
+  for (const s of [-1, 1]) {
+    const b2 = belly.clone();
+    b2.position.set(s * 0.37, -0.12, 0.05);
+    b2.userData.stage = 4;
+    root.add(b2);
+  }
+  root.remove(belly);
 
   // centre the model around its visual middle
-  root.position.y = 0.12;
+  root.position.y = -0.1;
 
   let spin = 1;
   const setSpin = (v: number) => { spin = THREE.MathUtils.clamp(v, 0, 1); };

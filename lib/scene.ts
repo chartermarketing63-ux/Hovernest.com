@@ -6,7 +6,7 @@ export function createStage(canvas: HTMLCanvasElement, opts: { fov?: number } = 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 0.82;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -20,7 +20,7 @@ export function createStage(canvas: HTMLCanvasElement, opts: { fov?: number } = 
   camera.position.set(0, 0.5, 9);
 
   // studio key light from above, like the reference render
-  const key = new THREE.SpotLight(0xffffff, 60, 30, Math.PI / 5, 0.6, 1.4);
+  const key = new THREE.SpotLight(0xffffff, 38, 30, Math.PI / 5, 0.6, 1.4);
   key.position.set(0, 9, 3);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
