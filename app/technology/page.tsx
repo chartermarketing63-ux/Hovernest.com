@@ -1,18 +1,23 @@
 import type { Metadata } from 'next';
+import { pageMeta, breadcrumb } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import { HATZE, HERO_SPECS, NEUROFC, PATHWAY, PRODUCTS, COMPLIANCE } from '@/lib/content';
 import SplitText from '@/components/SplitText';
 import HatzeFilm from '@/components/HatzeFilm';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Technology',
   description: 'AI-native VTOL drone platforms, the NeuroFC flight controller, and the deployment pathway behind every Hovernest mission.',
-};
+  path: '/technology',
+  image: '/images/site/neurofc_board.webp',
+});
 
 export default function TechnologyPage() {
   return (
     <>
+      <JsonLd data={breadcrumb([['Technology', '/technology']])} />
       <section className="thero" data-nav-dark>
         <div className="wrap thero-head">
           <p className="eyebrow eyebrow--light">Technology · {HATZE.name} {HATZE.version}</p>

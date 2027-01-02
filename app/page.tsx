@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 import Link from 'next/link';
 import HatzeShowcase from '@/components/HatzeShowcase';
 import Kinetic from '@/components/Kinetic';

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { pageMeta, breadcrumb } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import LogoStrip from '@/components/LogoStrip';
@@ -8,14 +10,16 @@ import { SITE } from '@/lib/site';
 import SplitText from '@/components/SplitText';
 import SocialIcons from '@/components/SocialIcons';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Company',
-  description: "Hovernest Private Limited builds AI-native VTOL drone platforms in Chennai. Our goal: India's largest drone delivery partner by 2030.",
-};
+  description: "Hovernest Private Limited builds AI-native VTOL drone platforms in Chennai. Meet the team. Our goal: India's largest drone delivery partner by 2030.",
+  path: '/company',
+});
 
 export default function CompanyPage() {
   return (
     <>
+      <JsonLd data={breadcrumb([['Company', '/company']])} />
       <section className="phero">
         <div className="wrap">
           <p className="eyebrow">About Hovernest</p>

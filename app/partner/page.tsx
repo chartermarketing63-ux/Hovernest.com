@@ -1,16 +1,20 @@
 import type { Metadata } from 'next';
+import { pageMeta, breadcrumb } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 import SocialIcons from '@/components/SocialIcons';
 import PartnerForm from './PartnerForm';
 import { SITE } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Partner with Us',
   description: 'Talk to the Hovernest engineering team about pilot programmes, drone deployments, product quotes and partnerships.',
-};
+  path: '/partner',
+});
 
 export default function PartnerPage() {
   return (
     <section className="phero phero--form">
+      <JsonLd data={breadcrumb([['Partner with Us', '/partner']])} />
       <div className="wrap partner-grid">
         <div>
           <p className="eyebrow">Partner with Us</p>

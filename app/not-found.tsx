@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+export const metadata: Metadata = { title: 'Page not found', robots: { index: false, follow: true } };
 import Link from 'next/link';
 export default function NotFound() {
   return (

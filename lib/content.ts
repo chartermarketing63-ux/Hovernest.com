@@ -154,6 +154,8 @@ export const GALLERY = [
 ];
 
 export const CAREERS = {
+  // Date the openings were published (YYYY-MM-DD). Google for Jobs shows listings for 90 days from this date.
+  posted: '2027-01-02',
   how: [
     { t: 'Fast-paced by design', d: 'Decisions are made in hours, not weeks. Everyone has the context and authority to move without approval chains.' },
     { t: 'Ownership-driven work', d: 'You own the problem end to end, from concept to flight. No hand-off culture. No work that gets shelved.' },

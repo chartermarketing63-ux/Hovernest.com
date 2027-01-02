@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { pageMeta, breadcrumb, abs, ORG_REF, POSTAL_ADDRESS } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 import Reveal from '@/components/Reveal';
 import ApplyForm from './ApplyForm';
 import RoleApply from './RoleApply';
@@ -6,14 +8,36 @@ import { CAREERS } from '@/lib/content';
 import { SITE } from '@/lib/site';
 import SplitText from '@/components/SplitText';
 
-export const metadata: Metadata = {
-  title: 'Careers',
-  description: "Join Hovernest in Chennai. Open roles: Senior PCB Designer, Aerodynamics Engineer, Software Lead and Electronics Engineer.",
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Careers — Drone Jobs in Chennai',
+  description: 'Join Hovernest in Chennai. Open roles: Senior PCB Designer, Aerodynamics Engineer, Software Lead, Electronics Engineer, Drone Embedded Firmware Engineer, Avionics Technician and Drone Pilot.',
+  path: '/careers',
+});
+
+// Google for Jobs: each opening as a JobPosting. Update CAREERS.posted when roles change.
+const JOBS_LD = CAREERS.roles.map((r) => {
+  const validThrough = new Date(CAREERS.posted);
+  validThrough.setDate(validThrough.getDate() + 90);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: r.t,
+    description: `<p>${r.d}</p><p>Team: ${r.team}. Location: ${r.loc}.</p><p>Perks: ${CAREERS.perks.map((p) => p.t).join(', ')}.</p>`,
+    datePosted: CAREERS.posted,
+    validThrough: validThrough.toISOString().slice(0, 10),
+    employmentType: 'FULL_TIME',
+    hiringOrganization: ORG_REF,
+    jobLocation: { '@type': 'Place', address: POSTAL_ADDRESS },
+    directApply: true,
+    url: abs('/careers#apply'),
+    industry: 'Aerospace and drones',
+  };
+});
 
 export default function CareersPage() {
   return (
     <>
+      <JsonLd data={[breadcrumb([['Careers', '/careers']]), ...JOBS_LD]} />
       <section className="phero">
         <div className="wrap">
           <p className="eyebrow">Careers at Hovernest</p>

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { pageMeta, breadcrumb, abs, ORG_REF } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 import Reveal from '@/components/Reveal';
 import SplitText from '@/components/SplitText';
 import { IconCheck } from '@/components/Icons';
@@ -6,18 +8,37 @@ import { SIMULATOR } from '@/lib/site';
 import { AEROSIM } from '@/lib/content';
 import DownloadForm from './DownloadForm';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Hovernest AeroSim: free RC flight simulator for Windows',
   description: 'Learn to fly RC drones and aeroplanes on your PC. 11 aircraft, guided lessons, scored missions, real flight physics and FlySky FS-SM600 support. Free download.',
-};
+  path: '/simulator',
+  absoluteTitle: true,
+});
 
 function isEmbed(url: string) {
   return /youtube\.com|youtu\.be|vimeo\.com|loom\.com/.test(url);
 }
 
+const SIM_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Hovernest AeroSim',
+  description: AEROSIM.intro,
+  applicationCategory: 'GameApplication',
+  applicationSubCategory: 'Flight simulator',
+  operatingSystem: 'Windows 11 (64-bit)',
+  url: abs('/simulator'),
+  image: abs('/hatze/studio.jpg'),
+  publisher: ORG_REF,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
+  featureList: AEROSIM.features.flatMap((f) => f.items),
+};
+
 export default function SimulatorPage() {
   return (
     <>
+      <JsonLd data={[SIM_LD, breadcrumb([['AeroSim simulator', '/simulator']])]} />
       <section className="ihero sim-hero" data-nav-dark>
         <div className="ihero-bg" aria-hidden />
         <div className="wrap ihero-grid">

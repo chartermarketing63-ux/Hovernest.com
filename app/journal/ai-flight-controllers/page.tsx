@@ -1,12 +1,39 @@
 import type { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 import { ARTICLE } from '@/lib/content';
+import { pageMeta, breadcrumb, abs, ORG_REF } from '@/lib/seo';
 
-export const metadata: Metadata = { title: ARTICLE.title, description: ARTICLE.dek };
+export const metadata: Metadata = {
+  ...pageMeta({ title: ARTICLE.title, description: ARTICLE.dek, path: '/journal/ai-flight-controllers', image: ARTICLE.image }),
+  openGraph: {
+    type: 'article',
+    title: ARTICLE.title,
+    description: ARTICLE.dek,
+    url: '/journal/ai-flight-controllers',
+    images: [{ url: ARTICLE.image }],
+    publishedTime: '2025-03-12',
+    authors: [ARTICLE.author],
+  },
+};
+
+const ARTICLE_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: ARTICLE.title,
+  description: ARTICLE.dek,
+  image: abs(ARTICLE.image),
+  datePublished: '2025-03-12',
+  author: { '@type': 'Person', name: ARTICLE.author, jobTitle: ARTICLE.authorRole },
+  publisher: ORG_REF,
+  mainEntityOfPage: abs('/journal/ai-flight-controllers'),
+  keywords: 'AI, NeuroFC, flight control, drones',
+};
 
 export default function Article() {
   return (
     <article className="article">
+      <JsonLd data={[ARTICLE_LD, breadcrumb([[ARTICLE.title, '/journal/ai-flight-controllers']])]} />
       <header className="phero">
         <div className="wrap article-head">
           <p className="eyebrow"><Link href="/journal/ai-flight-controllers">Journal</Link> · {ARTICLE.category}</p>

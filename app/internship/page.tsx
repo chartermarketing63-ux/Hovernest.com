@@ -1,14 +1,18 @@
 import type { Metadata } from 'next';
+import { pageMeta, breadcrumb, abs, ORG_REF } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 import EnrollButton from '@/components/EnrollButton';
 import Reveal from '@/components/Reveal';
 import StickyEnroll from '@/components/StickyEnroll';
 import { IconCheck, IconShield } from '@/components/Icons';
 import { INTERNSHIP, JUDGING, TRACKS, RAZORPAY_URL } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Drone Internship for College Students — ₹3,999',
   description: 'A 1-month online drone internship. Build one real module of a drone delivery system in Hardware & Design, Electronics & Embedded, or Software & AI. Overall winner gets ₹10,000, a mystery gift and a drone named after them.',
-};
+  path: '/internship',
+  image: '/internship/hardware.webp',
+});
 
 const PER_DAY = '₹133';
 
@@ -35,6 +39,21 @@ const FAQ = [
   { q: 'Who owns the work?', a: 'Designs and code made during the internship belong to Hovernest. Every student signs the internship agreement before starting.' },
 ];
 
+const COURSE_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: 'Hovernest Online Drone Internship',
+  description: 'A 1-month online drone internship for college students. Build one real module of a drone delivery system in Hardware & Design, Electronics & Embedded, or Software & AI.',
+  provider: ORG_REF,
+  url: abs('/internship'),
+  inLanguage: 'en-IN',
+  image: abs('/internship/hardware.webp'),
+  educationalLevel: 'Undergraduate',
+  teaches: TRACKS.map((t) => t.title),
+  offers: { '@type': 'Offer', category: 'Paid', price: 3999, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: abs('/internship#apply') },
+  hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'P4W', location: { '@type': 'VirtualLocation', url: abs('/internship') } },
+};
+
 export default function InternshipPage() {
   const faqLd = {
     '@context': 'https://schema.org',
@@ -43,7 +62,7 @@ export default function InternshipPage() {
   };
   return (
     <div className="ap">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <JsonLd data={[faqLd, COURSE_LD, breadcrumb([['Drone Internship', '/internship']])]} />
 
       {/* 1. Hero: one promise, one price, one action */}
       <section className="ap-hero">
