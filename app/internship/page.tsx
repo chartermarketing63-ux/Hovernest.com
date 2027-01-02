@@ -7,7 +7,7 @@ import TrackCards from '@/components/TrackCards';
 import Reveal from '@/components/Reveal';
 import StickyEnroll from '@/components/StickyEnroll';
 import { IconCheck, IconShield } from '@/components/Icons';
-import { INTERNSHIP, JUDGING, TRACKS, RAZORPAY_URL } from '@/lib/site';
+import { INTERNSHIP, JUDGING, TRACKS, RAZORPAY_URL, APPLY_URL } from '@/lib/site';
 import SplitText from '@/components/SplitText';
 
 export const metadata: Metadata = {
@@ -155,10 +155,31 @@ export default function InternshipPage() {
             <span className="enroll-price">{INTERNSHIP.price}</span>
             <span className="enroll-sub">One-time fee · {INTERNSHIP.mode} · {INTERNSHIP.duration}</span>
             <EnrollButton showPrice={false} className="btn--block btn--lg" />
-            <p className="enroll-secure"><IconShield /> Fill in the application form, then pay {INTERNSHIP.price} securely on Razorpay</p>
+            <p className="enroll-secure"><IconShield /> Fill in the form below, then pay {INTERNSHIP.price} securely on Razorpay</p>
             <a className="enroll-pay" href={RAZORPAY_URL} target="_blank" rel="noopener">Already applied? Pay {INTERNSHIP.price} here →</a>
             <p className="enroll-fine">Designs and code belong to Hovernest. Agreement required.</p>
           </Reveal>
+        </div>
+      </section>
+      <section className="section section--white apply" id="apply">
+        <div className="wrap apply-wrap">
+          <Reveal className="sec-head sec-head--center">
+            <p className="eyebrow">Application form</p>
+            <SplitText as="h2" className="mega">Apply now.</SplitText>
+            <p className="body-l">Fill in your details and pick your track. When you submit, you go straight to the {INTERNSHIP.price} payment page.</p>
+          </Reveal>
+          <div className="apply-frame">
+            <iframe
+              src={APPLY_URL}
+              title="Hovernest drone internship application form"
+              loading="lazy"
+              allow="payment"
+            />
+          </div>
+          <p className="apply-help">
+            Form not loading? <a href={APPLY_URL} target="_blank" rel="noopener">Open it in a new tab</a>
+            {' · '}Already applied? <a href={RAZORPAY_URL} target="_blank" rel="noopener">Pay {INTERNSHIP.price} here</a>
+          </p>
         </div>
       </section>
       <StickyEnroll />

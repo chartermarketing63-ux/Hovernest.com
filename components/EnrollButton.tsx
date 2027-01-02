@@ -1,16 +1,14 @@
-import { APPLY_URL, INTERNSHIP } from '@/lib/site';
+import { INTERNSHIP } from '@/lib/site';
 import { IconArrow } from './Icons';
 
 type Props = { label?: string; className?: string; showPrice?: boolean; variant?: 'primary' | 'light' };
 
-/** The single conversion action on the site: opens the internship application form. */
+/** The single conversion action on the site: goes to the application form embedded on the internship page. */
 export default function EnrollButton({ label = 'Apply Now', className = '', showPrice = true, variant = 'primary' }: Props) {
   return (
     <a
-      href={APPLY_URL}
+      href="/internship#apply"
       className={`btn btn--${variant} btn--enroll ${className}`}
-      target="_blank"
-      rel="noopener"
       data-cta="enroll"
     >
       <span>{label}{showPrice ? ` — ${INTERNSHIP.price}` : ''}</span>

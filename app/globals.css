@@ -833,3 +833,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 #download .form { color: var(--ink); }
 .enroll-pay { font-size: 14.5px; font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; justify-self: start; align-self: flex-start; padding-bottom: 1px; }
 .enroll-pay:hover { color: var(--accent-hover); }
+
+/* ---------- embedded Zoho application form */
+.apply-wrap { max-width: 920px; }
+.apply-frame { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 30px 80px -50px rgba(13, 13, 11, 0.45); }
+.apply-frame iframe { display: block; width: 100%; height: clamp(1100px, 150vh, 1600px); border: 0; }
+.apply-help { margin-top: var(--space-3); text-align: center; font-size: var(--step--1); color: var(--muted); }
+.apply-help a { color: var(--accent); font-weight: 600; }
+#apply { scroll-margin-top: 70px; }
