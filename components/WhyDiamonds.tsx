@@ -1,11 +1,10 @@
 'use client';
-import { useScrollProgress, stepOf } from '@/lib/useScroll';
+import { useScrollSteps } from '@/lib/useScroll';
 import { COMMITMENTS, COMPLIANCE } from '@/lib/content';
 
 /** Black pinned section: headline + diamond-wipe image stage, cycling through the three commitments. */
 export default function WhyDiamonds() {
-  const [ref, p] = useScrollProgress<HTMLElement>();
-  const active = stepOf(p, COMMITMENTS.length);
+  const [ref, active] = useScrollSteps<HTMLElement>(COMMITMENTS.length, 0, '.why-stage, .why-rail');
   return (
     <section ref={ref} className="why" style={{ height: `${COMMITMENTS.length * 100 + 30}vh` }}>
       <div className="why-sticky">
@@ -20,7 +19,7 @@ export default function WhyDiamonds() {
             ))}
             <ul className="why-chips">{COMPLIANCE.map((c) => <li key={c}>{c}</li>)}</ul>
           </div>
-          <div className="why-stage" style={{ ['--p' as string]: p.toFixed(4) }}>
+          <div className="why-stage">
             <span className="why-ring why-ring--a" aria-hidden />
             <span className="why-ring why-ring--b" aria-hidden />
             <span className="why-ghost" aria-hidden>{String(active + 1).padStart(2, '0')}</span>
@@ -44,7 +43,7 @@ export default function WhyDiamonds() {
             </figure>
           </div>
         </div>
-        <div className="why-rail" aria-hidden><span style={{ transform: `scaleY(${p})` }} /></div>
+        <div className="why-rail" aria-hidden><span /></div>
       </div>
     </section>
   );

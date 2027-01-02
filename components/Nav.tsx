@@ -12,22 +12,28 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     let last = window.scrollY;
-    const on = () => {
+    let raf = 0;
+    // cache the dark sections once per page; re-read if the page changes size
+    let darks: Element[] = Array.from(document.querySelectorAll('[data-nav-dark]'));
+    const ro = new ResizeObserver(() => { darks = Array.from(document.querySelectorAll('[data-nav-dark]')); });
+    ro.observe(document.body);
+    const calc = () => {
+      raf = 0;
       const y = window.scrollY;
       // light text only while a dark section is actually behind the bar
-      const under = Array.from(document.querySelectorAll('[data-nav-dark]')).some((el) => {
+      setOverDark(darks.some((el) => {
         const r = el.getBoundingClientRect();
         return r.top <= 64 && r.bottom > 64;
-      });
-      setOverDark(under);
+      }));
       // Zipline-style: hide on scroll down, show on scroll up
-      setHidden(y > 300 && y > last + 2);
-      if (y < last - 2) setHidden(false);
+      if (y > 300 && y > last + 4) setHidden(true);
+      else if (y < last - 4 || y <= 300) setHidden(false);
       last = y;
     };
-    on();
+    const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
+    calc();
     window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
+    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf); ro.disconnect(); };
   }, [path]);
   useEffect(() => setOpen(false), [path]);
   const dark = overDark && !open;

@@ -1,5 +1,6 @@
 'use client';
-import { useScrollProgress, stepOf, clamp } from '@/lib/useScroll';
+import type { CSSProperties } from 'react';
+import { useScrollSteps, clamp } from '@/lib/useScroll';
 
 const STEPS = [
   { t: ['Request', 'a delivery'], d: 'A hospital, clinic or business requests a delivery in the Hovernest app. Blood, vaccines, medicines or parts.' },
@@ -9,15 +10,15 @@ const STEPS = [
 
 /** Pinned "How it works" with a phone-style card that changes per step. */
 export default function HowItWorks() {
-  const [ref, p] = useScrollProgress<HTMLElement>();
-  const active = stepOf(p, STEPS.length);
+  // step drives React; the drone and button fade run on --p in CSS; numbers update ~20 times per step
+  const [ref, active, p] = useScrollSteps<HTMLElement>(STEPS.length, 60, '.phone');
   const local = clamp(p * STEPS.length - active);
   return (
     <section ref={ref} className="how" style={{ height: '340vh' }}>
       <div className="how-sticky">
         <div className="wrap how-grid">
           <h2 className="mega how-label">How<br />Hovernest<br />works</h2>
-          <div className="phone" aria-hidden>
+          <div className="phone" aria-hidden style={{ '--a': active } as CSSProperties}>
             <div className="phone-top"><span>Hovernest</span><span className="phone-dot" /></div>
             {active === 0 && (
               <div className="phone-body">
@@ -25,7 +26,7 @@ export default function HowItWorks() {
                 <div className="phone-row"><span>O-negative blood</span><b>× 2 units</b></div>
                 <div className="phone-row"><span>Cold chain</span><b>2–8 °C</b></div>
                 <div className="phone-row"><span>Drop point</span><b>PHC Annanur</b></div>
-                <div className="phone-cta" style={{ opacity: 0.5 + local * 0.5 }}>Request delivery</div>
+                <div className="phone-cta">Request delivery</div>
               </div>
             )}
             {active === 1 && (
@@ -33,7 +34,7 @@ export default function HowItWorks() {
                 <p className="phone-k">In flight</p>
                 <div className="phone-map">
                   <svg viewBox="0 0 200 120"><path d="M20 100 C 70 90, 80 30, 180 20" /></svg>
-                  <span className="phone-drone" style={{ offsetDistance: `${local * 100}%` }} />
+                  <span className="phone-drone" />
                 </div>
                 <div className="phone-stats">
                   <div><b>{Math.max(1, Math.round(14 - local * 12))} min</b><span>ETA</span></div>

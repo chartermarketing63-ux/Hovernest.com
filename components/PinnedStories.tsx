@@ -1,12 +1,11 @@
 'use client';
-import { useScrollProgress, stepOf } from '@/lib/useScroll';
+import { useScrollSteps } from '@/lib/useScroll';
 
 type Story = { title: string[]; body: string; image: string; alt: string };
 
 /** Zipline-style pinned block: image left, big headline right, swapping as you scroll. */
 export default function PinnedStories({ eyebrow, stories }: { eyebrow?: string; stories: Story[] }) {
-  const [ref, p] = useScrollProgress<HTMLElement>();
-  const active = stepOf(p, stories.length);
+  const [ref, active] = useScrollSteps<HTMLElement>(stories.length, 0, '.stories-rail');
   return (
     <section ref={ref} className="stories" style={{ height: `${stories.length * 100 + 40}vh` }}>
       <div className="stories-sticky">
@@ -27,7 +26,7 @@ export default function PinnedStories({ eyebrow, stories }: { eyebrow?: string; 
               ))}
             </div>
           </div>
-          <div className="stories-rail" aria-hidden><span style={{ transform: `scaleY(${p})` }} /></div>
+          <div className="stories-rail" aria-hidden><span /></div>
         </div>
       </div>
     </section>

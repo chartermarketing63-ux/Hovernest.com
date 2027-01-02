@@ -7,13 +7,16 @@ import { INTERNSHIP } from '@/lib/site';
 export default function StickyEnroll() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const on = () => {
+    let raf = 0;
+    const calc = () => {
+      raf = 0;
       const nearEnd = window.innerHeight + window.scrollY > document.body.scrollHeight - 700;
       setShow(window.scrollY > window.innerHeight * 0.7 && !nearEnd);
     };
-    on();
+    const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
+    calc();
     window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
+    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf); };
   }, []);
   return (
     <div className={`sticky-enroll ${show ? 'is-on' : ''}`} aria-hidden={!show}>

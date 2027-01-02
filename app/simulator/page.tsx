@@ -7,6 +7,8 @@ import { IconCheck } from '@/components/Icons';
 import { SIMULATOR } from '@/lib/site';
 import { AEROSIM } from '@/lib/content';
 import DownloadForm from './DownloadForm';
+import SimScreen from './SimScreen';
+import SimInside from './SimInside';
 
 export const metadata: Metadata = pageMeta({
   title: 'Hovernest AeroSim: free RC flight simulator for Windows',
@@ -58,10 +60,7 @@ export default function SimulatorPage() {
                   ? <iframe src={SIMULATOR.video} title="AeroSim preview" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
                   : <video src={SIMULATOR.video} controls playsInline preload="metadata" />
               ) : (
-                <div className="sim-preview-empty">
-                  <span className="sim-preview-k">AeroSim preview</span>
-                  <span>Coming soon</span>
-                </div>
+                <SimScreen />
               )}
             </div>
           </div>
@@ -85,6 +84,19 @@ export default function SimulatorPage() {
             ))}
           </div>
           <p className="sim-fleet-total">11 aircraft to fly.</p>
+        </div>
+      </section>
+
+      <section className="section section--dark sim-inside-sec" id="inside" data-nav-dark>
+        <div className="wrap">
+          <Reveal className="sec-head sec-head--split">
+            <div>
+              <p className="eyebrow eyebrow--light">Inside AeroSim</p>
+              <SplitText as="h2" className="mega mega--light">Pick it. Set it.<br />Fly it.</SplitText>
+            </div>
+            <p className="body-m body--light sim-inside-lead">Choose an aircraft in the hangar, set the flight mode, camera and weather, follow the lessons, then tune the build. Tap through it below.</p>
+          </Reveal>
+          <Reveal><SimInside /></Reveal>
         </div>
       </section>
 
