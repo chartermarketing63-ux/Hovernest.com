@@ -33,6 +33,16 @@ export default function DownloadForm() {
       // Never block a free download on the email service: log nothing, let them through.
     }
     setStatus('done');
+    // Start the download straight away; the button below stays as a fallback.
+    if (SIMULATOR.downloadUrl) {
+      const a = document.createElement('a');
+      a.href = SIMULATOR.downloadUrl;
+      a.download = '';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
   };
 
   if (status === 'done') {
@@ -41,9 +51,10 @@ export default function DownloadForm() {
         <p className="eyebrow">Thank you</p>
         {SIMULATOR.downloadUrl ? (
           <>
-            <h3 className="mega mega--sm">Your download is ready.</h3>
-            <p className="body-m">HOVERNEST AEROSIM for Windows 11 (64-bit).</p>
-            <a href={SIMULATOR.downloadUrl} className="btn btn--primary btn--lg" download>Download AeroSim</a>
+            <h3 className="mega mega--sm">Your download has started.</h3>
+            <p className="body-m">HOVERNEST AEROSIM for Windows 11 (64-bit). If it didn&apos;t start, use the button.</p>
+            <a href={SIMULATOR.downloadUrl} className="btn btn--primary btn--lg" download rel="noopener">Download AeroSim</a>
+            <p className="form-note">On Windows, if SmartScreen warns you, click “More info”, then “Run anyway”.</p>
           </>
         ) : (
           <>
@@ -74,7 +85,7 @@ export default function DownloadForm() {
       <button className="btn btn--primary btn--block btn--lg" type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Please wait…' : SIMULATOR.downloadUrl ? 'Get free download' : 'Get free access'}
       </button>
-      <p className="form-note">Free. We use your details only to send the download and AeroSim updates.</p>
+      <p className="form-note">{SIMULATOR.downloadUrl ? 'Free. The download starts right after you submit. We use your details only for AeroSim updates.' : 'Free. We use your details only to send the download and AeroSim updates.'}</p>
     </form>
   );
 }
