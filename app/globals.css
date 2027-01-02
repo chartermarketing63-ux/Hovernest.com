@@ -477,7 +477,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .journal-copy { padding: clamp(24px, 3vw, 48px); display: flex; flex-direction: column; gap: 18px; align-items: flex-start; justify-content: center; }
 .journal-copy .mega--sm { font-size: var(--step-3); }
 .goal-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
-.goal-year { font-family: var(--mega); font-size: clamp(150px, 24vw, 380px); line-height: 0.8; color: var(--purple); display: block; }
+.goal-year { font-family: var(--mega); font-size: clamp(120px, 17vw, 300px); line-height: 0.95; color: var(--purple); display: block; white-space: nowrap; transform-origin: left center; }
+.goal-grid > :first-child { min-width: 0; overflow-x: clip; overflow-y: visible; padding: 0.08em 0; }
+.goal-copy { position: relative; z-index: 1; }
 .goal-copy .body-m { margin: 24px 0 30px; }
 
 /* ---------- simple pages */
@@ -699,9 +701,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     animation: hn-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%;
   }
   @keyframes hn-drift { from { transform: scale(1.12) translateY(-4%); } to { transform: scale(1.12) translateY(4%); } }
-  .band .mega, .statement, .goal-year {
+  .band .mega, .statement {
     animation: hn-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 45%;
   }
+  /* 2030: rises and scales up inside its own column, never wider than it */
+  .goal-year { animation: hn-year linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+  @keyframes hn-year { from { opacity: 0; transform: translateY(50px) scale(0.86); } to { opacity: 1; transform: none; } }
   @keyframes hn-rise { from { opacity: 0.15; transform: translateY(60px); letter-spacing: 0.06em; } to { opacity: 1; transform: none; } }
 }
 
@@ -923,3 +928,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .ap-secure { flex-wrap: wrap; text-align: center; padding: 0 8px; }
 }
 .ap-track img { border-radius: 18px; }
+
+.team { grid-template-columns: repeat(4, 1fr) !important; }
+.team > * { grid-column: auto !important; }
+.person h3 { font-size: var(--step-2); }
+.team-follow { margin-top: 32px; }
+.team-follow .btn { display: inline-flex; gap: 10px; align-items: center; }
+@media (max-width: 1100px) { .team { grid-template-columns: repeat(2, 1fr) !important; } }
+@media (max-width: 600px) { .team { grid-template-columns: 1fr !important; } }

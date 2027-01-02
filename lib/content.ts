@@ -114,22 +114,16 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+// Leadership. Bios only where confirmed; add the rest when supplied.
 export const TEAM = [
   {
     name: 'Brighten Samuel', role: 'Founder & CEO',
     bio: 'Mechatronics engineer specialising in drone systems and product design. Leads product vision, ecosystem building and UAV innovation.',
     initials: 'BS',
   },
-  {
-    name: 'Likhitha Uppu', role: 'Chief Technology Officer',
-    bio: "Leads system architecture, robotics development and execution systems across Hovernest's full engineering stack.",
-    initials: 'LU',
-  },
-  {
-    name: 'Samuel Ebenezer', role: 'Chief Operating Officer',
-    bio: 'Leads operations, brand execution and scaling strategy. Ensures mission-critical delivery across every programme.',
-    initials: 'SE',
-  },
+  { name: 'Hariharan', role: 'Co-Founder', bio: '', initials: 'H' },
+  { name: 'Sathish', role: 'Co-Founder', bio: '', initials: 'S' },
+  { name: 'Lakshmi Prabha', role: 'Leadership team', bio: '', initials: 'LP' },
 ];
 
 export const GALLERY = [
