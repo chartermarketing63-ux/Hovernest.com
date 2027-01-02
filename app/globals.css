@@ -1223,3 +1223,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .sx-shot-img img { transition: transform 1.2s var(--ease); }
 @media (hover: hover) { .sx-shot:hover .sx-shot-img img { transform: scale(1.03); } }
+/* The giant footer wordmark's box reaches above its letters on wide screens and covered the social icons:
+   it is decoration, so it never takes clicks, and the footer links sit above it. */
+.footer-word { pointer-events: none; position: relative; z-index: 0; }
+.footer-social, .footer-social a { position: relative; z-index: 1; }
