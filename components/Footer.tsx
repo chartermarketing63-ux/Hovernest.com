@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SITE, NAV, APPLY_URL } from '@/lib/site';
 import Logo from './Logo';
+import SocialIcons from './SocialIcons';
 
 export default function Footer() {
   return (
@@ -19,6 +20,7 @@ export default function Footer() {
               <Link href="/partner" className="btn btn--light">Partner with Us</Link>
               <Link href="/internship" className="btn btn--ghost-light">Explore Internships</Link>
             </div>
+            <SocialIcons tone="light" className="footer-social" />
           </div>
           <div className="footer-cols">
             <div>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SocialIcons from '@/components/SocialIcons';
 import PartnerForm from './PartnerForm';
 import { SITE } from '@/lib/site';
 
@@ -17,6 +18,7 @@ export default function PartnerPage() {
           <p className="body-l">Pilot programmes, drone deployments or AI flight systems: talk directly with our engineering team. We reply within 24–48 hours.</p>
           <div className="contact-info">
             <div><h4>Email</h4><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+            <div><h4>Follow us</h4><SocialIcons only={['LinkedIn', 'Instagram', 'Email']} /></div>
             <div><h4>Office</h4><p>{SITE.address.map((l) => <span key={l}>{l}<br /></span>)}</p><a href={SITE.mapsUrl} target="_blank" rel="noopener">Open in Maps</a></div>
             <div><h4>Hours</h4><p>{SITE.hours.map(([d, h]) => <span key={d}>{d}: {h}<br /></span>)}</p></div>
           </div>

@@ -945,3 +945,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer-facts li { width: auto; flex: 0 0 auto; }
 .person-edu { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); line-height: 1.5; }
 .person h3 { overflow-wrap: anywhere; }
+
+/* social icons */
+.social-icons { list-style: none; padding: 0; margin: 0; display: flex !important; gap: 10px; flex-wrap: wrap; }
+.social-icons a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: background 0.25s, color 0.25s, transform 0.3s var(--ease); }
+.social-icons a:hover { transform: translateY(-2px); }
+.social-icons--dark a { background: var(--ink); color: var(--cream); }
+.social-icons--dark a:hover { background: var(--accent); color: #fff; }
+.social-icons--light a { background: rgba(247, 244, 232, 0.1); color: var(--cream); border: 1px solid var(--line-light); }
+.social-icons--light a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.footer-social { margin-top: 24px; }
+.team-follow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.team-follow-k { font-weight: 600; }

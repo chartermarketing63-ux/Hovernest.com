@@ -4,7 +4,17 @@ import Analytics from '@/components/Analytics';
 import Nav from '@/components/Nav';
 import UiChrome from '@/components/UiChrome';
 import Footer from '@/components/Footer';
+import { SITE } from '@/lib/site';
 import './globals.css';
+
+const ORG_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.legalName,
+  url: SITE.url,
+  email: SITE.email,
+  sameAs: SITE.socials.map((s) => s.href),
+};
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
 const display = Anton({ subsets: ['latin'], weight: '400', variable: '--font-mega', display: 'swap' });
@@ -28,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${inter.variable} ${display.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
         <UiChrome />
         <Nav />
         <main>{children}</main>
