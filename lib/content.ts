@@ -161,6 +161,18 @@ export const CAREERS = {
       t: 'Electronics Engineer', team: 'Electronics', loc: 'Chennai, India', type: 'Full-time',
       d: 'Integrate sensors, batteries, radios and motors into the aircraft. Test, debug and keep the electronics reliable in the field.',
     },
+    {
+      t: 'Drone Embedded Firmware Engineer', team: 'Flight Controllers & Firmware', loc: 'Chennai, India', type: 'Full-time',
+      d: 'Write the firmware that flies the aircraft: sensor drivers, flight control loops, telemetry and failsafes on our flight controller.',
+    },
+    {
+      t: 'Avionics Technician', team: 'Aircraft Build & Maintenance', loc: 'Chennai, India', type: 'Full-time',
+      d: 'Assemble, wire and maintain our drones. Install and test avionics, run pre-flight checks and keep every aircraft ready to fly.',
+    },
+    {
+      t: 'Drone Pilot', team: 'Flight Operations', loc: 'Chennai, India · Field work', type: 'Full-time',
+      d: 'Fly test and demonstration missions, log flight data and report issues to engineering. A DGCA Remote Pilot Certificate is preferred.',
+    },
   ],
   process: [
     { t: 'Application', d: 'Apply with the form on this page or by email. A link to your resume is enough; portfolio or GitHub links are valued.' },
