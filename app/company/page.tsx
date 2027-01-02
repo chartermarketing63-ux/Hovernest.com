@@ -59,6 +59,7 @@ export default function CompanyPage() {
                 <h3>{t.name}</h3>
                 <p className="person-role">{t.role}</p>
                 {t.bio && <p className="body-s">{t.bio}</p>}
+                {t.edu && <p className="person-edu">{t.edu}</p>}
               </Reveal>
             ))}
           </div>

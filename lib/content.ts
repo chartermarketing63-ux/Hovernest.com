@@ -114,16 +114,32 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-// Leadership. Bios only where confirmed; add the rest when supplied.
+// Leadership (from the team sheet; contact details and dates of birth are deliberately not published).
 export const TEAM = [
   {
     name: 'Brighten Samuel', role: 'Founder & CEO',
-    bio: 'Mechatronics engineer specialising in drone systems and product design. Leads product vision, ecosystem building and UAV innovation.',
+    bio: 'Leads Hovernest with three years of building the company. Expertise in CAD, robotics and drone training.',
+    edu: 'BE Mechatronics Engineering, Agni College of Technology',
     initials: 'BS',
   },
-  { name: 'Hariharan', role: 'Co-Founder', bio: '', initials: 'H' },
-  { name: 'Sathish', role: 'Co-Founder', bio: '', initials: 'S' },
-  { name: 'Lakshmi Prabha', role: 'Leadership team', bio: '', initials: 'LP' },
+  {
+    name: 'Sathish Kumar', role: 'Co-Founder & Chief Product Officer',
+    bio: 'Leads product development, 3D printing and rapid prototyping.',
+    edu: 'BE Mechatronics Engineering, Agni College of Technology',
+    initials: 'SK',
+  },
+  {
+    name: 'Hariharan', role: 'Chief Technology Officer',
+    bio: 'Leads aerodynamics and printed circuit board design.',
+    edu: 'BE Electrical and Electronics Engineering, Agni College of Technology',
+    initials: 'H',
+  },
+  {
+    name: 'Lakshmi Prabha Kasiviswanathan', role: 'Aerospace Consultant',
+    bio: 'Advises on propulsion, astrodynamics and systems engineering.',
+    edu: 'BE Aerospace Engineering, Agni College of Technology · MS Aerospace, University of Colorado Boulder (pursuing)',
+    initials: 'LK',
+  },
 ];
 
 export const GALLERY = [

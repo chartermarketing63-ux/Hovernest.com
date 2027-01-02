@@ -943,3 +943,5 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .apply-side { margin-top: 20px; max-width: 42ch; }
 #apply { scroll-margin-top: 80px; }
 .footer-facts li { width: auto; flex: 0 0 auto; }
+.person-edu { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); line-height: 1.5; }
+.person h3 { overflow-wrap: anywhere; }
