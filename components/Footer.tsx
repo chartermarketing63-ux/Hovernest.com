@@ -9,6 +9,12 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-cta">
             <p className="footer-kicker">Built in India. For India.</p>
+            <ul className="footer-facts">
+              <li>Headquartered in Chennai</li>
+              <li>Mumbai office <span>coming soon</span></li>
+              <li>Incubated at CIT, Chennai</li>
+              <li>IIT Bombay incubation <span>coming soon</span></li>
+            </ul>
             <div className="btn-row">
               <Link href="/partner" className="btn btn--light">Partner with Us</Link>
               <Link href="/internship" className="btn btn--ghost-light">Explore Internships</Link>

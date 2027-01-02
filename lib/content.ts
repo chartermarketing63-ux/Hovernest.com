@@ -146,15 +146,24 @@ export const CAREERS = {
   ],
   roles: [
     {
-      t: 'Drone Systems Engineer', team: 'Aerospace Engineering', loc: 'Chennai, India', type: 'Full-time',
-      d: 'Design, build and test UAV systems across our VTOL and fixed-wing platforms. Own the full cycle from concept to flight testing.',
+      t: 'Senior PCB Designer', team: 'Electronics', loc: 'Chennai, India', type: 'Full-time',
+      d: 'Lead schematic and multi-layer PCB layout for flight controllers, power distribution and sensor boards. Own design for manufacture, EMI and bring-up.',
     },
-    { t: 'AI / ML Engineer', team: 'Autonomy & Intelligence', loc: 'Chennai, India · Remote considered', type: 'Full-time', d: '' },
-    { t: 'Embedded Systems Engineer', team: 'Flight Controllers & Firmware', loc: 'Chennai, India', type: 'Full-time', d: '' },
-    { t: 'Full Stack Developer', team: 'Drone Platforms & Dashboards', loc: 'Chennai, India · Hybrid', type: 'Full-time', d: '' },
+    {
+      t: 'Aerodynamics Engineer', team: 'Aerospace Engineering', loc: 'Chennai, India', type: 'Full-time',
+      d: 'Shape the airframe and propulsion of our VTOL delivery drone. CFD, wing and propeller design, and wind-tunnel and flight-test validation.',
+    },
+    {
+      t: 'Software Lead', team: 'Software & AI', loc: 'Chennai, India · Hybrid', type: 'Full-time',
+      d: 'Lead the team building our ground control, fleet dashboard and ordering apps. Set the architecture, review code and ship with the team.',
+    },
+    {
+      t: 'Electronics Engineer', team: 'Electronics', loc: 'Chennai, India', type: 'Full-time',
+      d: 'Integrate sensors, batteries, radios and motors into the aircraft. Test, debug and keep the electronics reliable in the field.',
+    },
   ],
   process: [
-    { t: 'Application', d: 'Your resume and a short note on why autonomous flight interests you. Portfolio or GitHub links are valued.' },
+    { t: 'Application', d: 'Apply with the form on this page or by email. A link to your resume is enough; portfolio or GitHub links are valued.' },
     { t: 'Technical task', d: 'A focused, time-bounded take-home scoped to your discipline. We respect your time.' },
     { t: 'Interview', d: 'A technical conversation with the team you will work in. No trick questions; we discuss real problems.' },
     { t: 'Offer', d: 'If there is a mutual fit, we move fast. Offers go out within three business days of the final interview.' },

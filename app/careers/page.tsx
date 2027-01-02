@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Reveal from '@/components/Reveal';
-import EnrollButton from '@/components/EnrollButton';
-import FormatStrip from '@/components/FormatStrip';
+import ApplyForm from './ApplyForm';
+import RoleApply from './RoleApply';
 import { CAREERS } from '@/lib/content';
 import { SITE } from '@/lib/site';
 import SplitText from '@/components/SplitText';
 
 export const metadata: Metadata = {
   title: 'Careers',
-  description: "Join Hovernest in Chennai: drone systems, AI/ML, embedded and full-stack roles building India's next aerospace company.",
+  description: "Join Hovernest in Chennai. Open roles: Senior PCB Designer, Aerodynamics Engineer, Software Lead and Electronics Engineer.",
 };
 
 export default function CareersPage() {
@@ -45,11 +44,11 @@ export default function CareersPage() {
                   <p className="role-meta">{r.team} · {r.loc} · {r.type}</p>
                   {r.d && <p className="body-s">{r.d}</p>}
                 </div>
-                <a className="btn btn--ghost btn--sm" href={`mailto:${SITE.careersEmail}?subject=${encodeURIComponent('Application: ' + r.t)}`}>Apply now</a>
+                <RoleApply role={r.t} />
               </Reveal>
             ))}
           </div>
-          <p className="body-s roles-note">Don&apos;t see a matching role? Send your resume, portfolio and a short note on what draws you to autonomous flight to <a href={`mailto:${SITE.careersEmail}`}>{SITE.careersEmail}</a>. We respond within five business days.</p>
+          <p className="body-s roles-note">Don&apos;t see a matching role? Apply with &quot;Other / open application&quot; below, or email your resume to <a href={`mailto:${SITE.careersEmail}?subject=${encodeURIComponent('Open application')}`}>{SITE.careersEmail}</a>. We respond within five business days.</p>
         </div>
       </section>
 
@@ -73,19 +72,14 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="section section--cream">
-        <div className="wrap career-feature">
-          <Reveal className="career-feature-copy">
-            <p className="eyebrow">Still studying?</p>
-            <SplitText as="h2" className="mega">The Hovernest Drone Internship is open.</SplitText>
-            <p className="body-m">Three tracks: Hardware &amp; Design, Electronics &amp; Embedded, and Software &amp; AI. One real module, built by you.</p>
-            <FormatStrip />
-            <div className="btn-row">
-              <EnrollButton label="Apply Now" />
-              <Link href="/internship" className="btn btn--ghost">Learn more</Link>
-            </div>
+      <section className="section section--cream" id="apply">
+        <div className="wrap partner-grid">
+          <Reveal>
+            <p className="eyebrow">Apply</p>
+            <SplitText as="h2" className="mega">Send us<br />your application.</SplitText>
+            <p className="body-m apply-side">Pick a role, add a link to your resume and tell us what you have built. Your application goes straight to our team at {SITE.careersEmail}.</p>
           </Reveal>
-          <Reveal className="career-feature-img" delay={100}><img src="/creatives/desk-white.webp" alt="Hovernest drone internship" loading="lazy" /></Reveal>
+          <Reveal delay={100}><ApplyForm /></Reveal>
         </div>
       </section>
     </>
