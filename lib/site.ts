@@ -101,7 +101,7 @@ export const TRACKS: Track[] = [
       'Safety case and DGCA compliance checklist',
     ],
     icon: 'gear',
-    image: '/images/site/spare_parts.webp',
+    image: '/internship/hardware.webp',
   },
   {
     id: 'electronics',
@@ -121,7 +121,7 @@ export const TRACKS: Track[] = [
       'Battery health monitoring hardware',
     ],
     icon: 'chip',
-    image: '/images/site/neurofc_board.webp',
+    image: '/internship/electronics.webp',
   },
   {
     id: 'software',
@@ -146,7 +146,7 @@ export const TRACKS: Track[] = [
       'Simulator',
     ],
     icon: 'code',
-    image: '/images/site/planning_room.webp',
+    image: '/internship/software.webp',
   },
 ];
 

@@ -3,7 +3,7 @@ import EnrollButton from '@/components/EnrollButton';
 import Reveal from '@/components/Reveal';
 import StickyEnroll from '@/components/StickyEnroll';
 import { IconCheck, IconShield } from '@/components/Icons';
-import { INTERNSHIP, JUDGING, TRACKS, RAZORPAY_URL, APPLY_URL } from '@/lib/site';
+import { INTERNSHIP, JUDGING, TRACKS, RAZORPAY_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Drone Internship for College Students — ₹3,999',
@@ -19,7 +19,7 @@ const WHY = [
 ];
 
 const STEPS = [
-  { t: 'Apply', d: 'Fill in the form below and pick your track.' },
+  { t: 'Apply', d: 'Fill in the short form and pick your track.' },
   { t: 'Get your module', d: 'One module brief, just for you.' },
   { t: 'Build', d: 'Four weeks, online, at your own pace.' },
   { t: 'Present', d: 'Our engineers judge every project.' },
@@ -29,7 +29,7 @@ const FAQ = [
   { q: 'Who can apply?', a: 'College students from any branch. If your department is not listed under a track, pick the one closest to the work you want to do.' },
   { q: 'Is it fully online?', a: 'Yes. The whole internship is online and runs for one month.' },
   { q: 'Do I work in a team?', a: 'No. You work on your own module, so the project is entirely yours to present.' },
-  { q: 'How do I pay?', a: `Submit the application form and you go straight to the ${INTERNSHIP.price} Razorpay payment page. If you closed it before paying, use the "Already applied? Pay here" link below the form.` },
+  { q: 'How do I pay?', a: `Submit the application form and you go straight to the ${INTERNSHIP.price} Razorpay payment page. If you closed it before paying, use the "Already applied? Pay here" link on this page.` },
   { q: 'How are winners chosen?', a: `Projects are judged on ${JUDGING.map((j) => j.toLowerCase()).join(', ')}. One winner per track, plus an overall winner who gets ${INTERNSHIP.prize}, a mystery gift and a drone named after them.` },
   { q: 'Which track should I pick?', a: 'Mechanical and aerospace students usually pick Hardware & Design. ECE, EEE and robotics pick Electronics & Embedded. CSE, IT and AI/ML pick Software & AI.' },
   { q: 'Who owns the work?', a: 'Designs and code made during the internship belong to Hovernest. Every student signs the internship agreement before starting.' },
@@ -87,7 +87,7 @@ export default function InternshipPage() {
           <div className="ap-tracks">
             {TRACKS.map((t, i) => (
               <Reveal key={t.id} className="ap-track" delay={i * 80}>
-                <img src={t.image} alt="" loading="lazy" />
+                <img src={t.image} alt={`${t.short} internship track`} loading="lazy" />
                 <h3>{t.short}</h3>
                 <p>{t.examples}</p>
                 <p className="ap-track-for">For {t.departments.slice(0, 4).join(', ')} and more</p>
@@ -142,15 +142,10 @@ export default function InternshipPage() {
             </ul>
           </Reveal>
         </div>
-        <div className="wrap ap-form-wrap">
-          <div className="apply-frame">
-            <iframe src={APPLY_URL} title="Hovernest drone internship application form" loading="lazy" allow="payment" />
-          </div>
-          <p className="ap-secure"><IconShield /> Submit the form, then pay {INTERNSHIP.price} securely on Razorpay.</p>
-          <p className="apply-help">
-            Form not loading? <a href={APPLY_URL} target="_blank" rel="noopener">Open it in a new tab</a>
-            {' · '}Already applied? <a href={RAZORPAY_URL} target="_blank" rel="noopener">Pay {INTERNSHIP.price} here</a>
-          </p>
+        <div className="wrap ap-center ap-pay">
+          <EnrollButton showPrice={false} className="btn--lg" />
+          <p className="ap-secure"><IconShield /> The form opens in a new tab. Submit it, then pay {INTERNSHIP.price} securely on Razorpay.</p>
+          <p className="apply-help">Already applied? <a href={RAZORPAY_URL} target="_blank" rel="noopener">Pay {INTERNSHIP.price} here</a></p>
         </div>
       </section>
 

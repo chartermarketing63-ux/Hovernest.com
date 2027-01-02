@@ -897,3 +897,29 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .ap-stats, .ap-tracks { grid-template-columns: 1fr; }
   .ap-steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
 }
+.ap-pay { margin-top: 40px; }
+.ap-pay .apply-help { margin-top: 10px; }
+/* phones */
+@media (max-width: 600px) {
+  .ap-hero { padding: 120px 0 72px; }
+  .ap-h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
+  .ap-h2 { font-size: clamp(1.9rem, 8.5vw, 2.4rem); }
+  .ap-h2--xl { font-size: clamp(3.2rem, 17vw, 4.4rem); }
+  .ap-lead { font-size: 1.05rem; margin-top: 16px; }
+  .ap-cta { flex-direction: column; gap: 16px; margin-top: 28px; }
+  .ap-cta .btn, .ap-pay .btn { width: 100%; max-width: 340px; justify-content: center; }
+  .ap-sec { padding: 64px 0; }
+  .ap-head { margin-bottom: 32px; }
+  .ap-stats, .ap-tracks { gap: 14px; }
+  .ap-stat { padding: 30px 22px; border-radius: 22px; }
+  .ap-track { padding: 18px 18px 26px; border-radius: 22px; }
+  .ap-track img { border-radius: 14px; }
+  .ap-steps { grid-template-columns: 1fr 1fr; gap: 28px 14px; }
+  .ap-steps span { width: 40px; height: 40px; margin-bottom: 12px; }
+  .ap-steps p { font-size: 0.92rem; }
+  .ap-chips { gap: 8px; margin-top: 28px; }
+  .ap-chips li { padding: 7px 14px; }
+  .ap-checks li { font-size: 0.98rem; align-items: flex-start; }
+  .ap-secure { flex-wrap: wrap; text-align: center; padding: 0 8px; }
+}
+.ap-track img { border-radius: 18px; }
