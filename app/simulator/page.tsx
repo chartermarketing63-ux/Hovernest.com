@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { pageMeta, breadcrumb, abs, ORG_REF } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 import Reveal from '@/components/Reveal';
 import SplitText from '@/components/SplitText';
-import { IconCheck } from '@/components/Icons';
 import { SIMULATOR } from '@/lib/site';
 import { AEROSIM } from '@/lib/content';
 import DownloadForm from './DownloadForm';
@@ -30,86 +30,131 @@ const SIM_LD = {
   applicationSubCategory: 'Flight simulator',
   operatingSystem: 'Windows 11 (64-bit)',
   url: abs('/simulator'),
-  image: abs('/hatze/studio.jpg'),
+  image: abs(SIMULATOR.shots[0]?.src || '/hatze/studio.jpg'),
   publisher: ORG_REF,
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
   featureList: AEROSIM.features.flatMap((f) => f.items),
 };
 
+const FACTS = [
+  ['11', 'aircraft'],
+  ['5', 'guided lessons'],
+  ['5', 'scored missions'],
+  ['6', 'weather settings'],
+];
+
 export default function SimulatorPage() {
+  const [hero, ...gallery] = SIMULATOR.shots;
   return (
     <>
       <JsonLd data={[SIM_LD, breadcrumb([['AeroSim simulator', '/simulator']])]} />
-      <section className="ihero sim-hero" data-nav-dark>
-        <div className="ihero-bg" aria-hidden />
-        <div className="wrap ihero-grid">
-          <div className="ihero-copy">
-            <p className="eyebrow eyebrow--light">Hovernest AeroSim · Free for Windows 11</p>
-            <SplitText as="h1" className="mega mega--xl mega--light">Fly virtually.<br /><span className="grad">Master reality.</span></SplitText>
-            <p className="hero-sub ihero-lead">{AEROSIM.lead}</p>
-            <div className="btn-row">
-              <a href="#download" className="btn btn--light btn--lg">Download free</a>
-              <a href="#features" className="btn btn--ghost-light">See features</a>
-            </div>
+
+      {/* 1 · Opening: one sentence, one action, one picture */}
+      <section className="sx-hero" data-nav-dark>
+        <div className="wrap sx-hero-copy">
+          <p className="sx-kicker">Hovernest AeroSim · Free for Windows 11</p>
+          <SplitText as="h1" className="sx-title">Learn to fly<br />before you fly.</SplitText>
+          <p className="sx-lead">{AEROSIM.lead}</p>
+          <div className="sx-actions">
+            <a href="#download" className="btn btn--light btn--lg">Download free</a>
+            <a href="#inside" className="sx-link sx-link--light">Look inside</a>
           </div>
-          <div className="ihero-media">
-            <div className="sim-preview">
-              {SIMULATOR.video ? (
-                isEmbed(SIMULATOR.video)
-                  ? <iframe src={SIMULATOR.video} title="AeroSim preview" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
-                  : <video src={SIMULATOR.video} controls playsInline preload="metadata" />
-              ) : (
-                <SimScreen />
-              )}
-            </div>
-          </div>
+        </div>
+        <div className="wrap">
+          <Reveal className="sx-frame">
+            {SIMULATOR.video ? (
+              isEmbed(SIMULATOR.video)
+                ? <iframe src={SIMULATOR.video} title="AeroSim preview" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+                : <video src={SIMULATOR.video} controls playsInline preload="metadata" poster={hero?.src} />
+            ) : hero ? (
+              <Image src={hero.src} alt={hero.alt} fill priority sizes="(max-width: 1360px) 100vw, 1360px" />
+            ) : (
+              <SimScreen />
+            )}
+          </Reveal>
         </div>
       </section>
 
-      <section className="section section--cream">
-        <div className="wrap">
-          <Reveal className="sec-head">
-            <p className="eyebrow">What it is</p>
-            <SplitText as="h2" className="mega">Crash for free.<br />Then fly for real.</SplitText>
-            <p className="body-l">{AEROSIM.intro}</p>
+      {/* 2 · What it is, in one statement and four facts */}
+      <section className="sx-section sx-cream">
+        <div className="wrap sx-statement">
+          <Reveal>
+            <p className="sx-big">Real flight physics on your PC. Crash as often as you like, press reset and fly again.</p>
           </Reveal>
-          <div className="cards3">
-            {AEROSIM.fleet.map((f, i) => (
-              <Reveal key={f.t} className="card sim-fleet" delay={i * 80}>
-                <span className="sim-fleet-n">{f.n}</span>
-                <h3>{f.t}</h3>
-                <p>{f.d}</p>
+          <Reveal delay={100}>
+            <p className="sx-body">{AEROSIM.intro}</p>
+          </Reveal>
+        </div>
+        <div className="wrap">
+          <dl className="sx-facts">
+            {FACTS.map(([n, l], i) => (
+              <Reveal key={l} className="sx-fact" delay={i * 60}>
+                <dt>{n}</dt>
+                <dd>{l}</dd>
               </Reveal>
             ))}
-          </div>
-          <p className="sim-fleet-total">11 aircraft to fly.</p>
+          </dl>
         </div>
       </section>
 
-      <section className="section section--dark sim-inside-sec" id="inside" data-nav-dark>
+      {/* 3 · Gallery of real screens (only when screenshots are supplied) */}
+      {gallery.length > 0 && (
+        <section className="sx-section sx-white" aria-label="AeroSim screens">
+          <div className="wrap">
+            <Reveal><h2 className="sx-h2">See it for yourself.</h2></Reveal>
+          </div>
+          <div className="sx-gallery" tabIndex={0} aria-label="Screenshots, scroll sideways">
+            {gallery.map((g, i) => (
+              <figure key={g.src} className={`sx-shot${i % 3 === 0 ? ' sx-shot--wide' : ''}`}>
+                <div className="sx-shot-img">
+                  <Image src={g.src} alt={g.alt} fill sizes="(max-width: 700px) 86vw, 60vw" />
+                </div>
+                {g.caption && <figcaption>{g.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 4 · The hangar, as a quiet list */}
+      <section className="sx-section sx-white">
+        <div className="wrap sx-split">
+          <Reveal className="sx-split-head">
+            <h2 className="sx-h2">Eleven aircraft.{" "}<br />One hangar.</h2>
+          </Reveal>
+          <ul className="sx-list">
+            {AEROSIM.fleet.map((f, i) => (
+              <Reveal key={f.t} as="li" className="sx-row" delay={i * 80}>
+                <span className="sx-row-n">{f.n}</span>
+                <span className="sx-row-t">{f.t}</span>
+                <span className="sx-row-d">{f.d}</span>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 5 · Interactive tour */}
+      <section className="sx-section sx-dark" id="inside" data-nav-dark>
         <div className="wrap">
-          <Reveal className="sec-head sec-head--split">
-            <div>
-              <p className="eyebrow eyebrow--light">Inside AeroSim</p>
-              <SplitText as="h2" className="mega mega--light">Pick it. Set it.<br />Fly it.</SplitText>
-            </div>
-            <p className="body-m body--light sim-inside-lead">Choose an aircraft in the hangar, set the flight mode, camera and weather, follow the lessons, then tune the build. Tap through it below.</p>
+          <Reveal className="sx-center">
+            <h2 className="sx-h2 sx-h2--light">Pick it. Set it. Fly it.</h2>
+            <p className="sx-body sx-body--light">Tap through the hangar, the flight settings, the lessons and the tuning bench.</p>
           </Reveal>
           <Reveal><SimInside /></Reveal>
         </div>
       </section>
 
-      <section className="section section--white" id="features">
-        <div className="wrap">
-          <Reveal className="sec-head">
-            <p className="eyebrow">Features</p>
-            <SplitText as="h2" className="mega">Everything you need<br />to learn to fly.</SplitText>
+      {/* 6 · Features, two quiet columns */}
+      <section className="sx-section sx-cream" id="features">
+        <div className="wrap sx-split">
+          <Reveal className="sx-split-head">
+            <h2 className="sx-h2">Everything you need{" "}<br />to learn to fly.</h2>
           </Reveal>
-          <div className="cards4">
+          <div className="sx-feats">
             {AEROSIM.features.map((f, i) => (
-              <Reveal key={f.t} className="card sim-feat" delay={i * 70}>
-                <span className="card-n">0{i + 1}</span>
+              <Reveal key={f.t} className="sx-feat" delay={i * 60}>
                 <h3>{f.t}</h3>
                 <ul>{f.items.map((it) => <li key={it}>{it}</li>)}</ul>
               </Reveal>
@@ -118,18 +163,18 @@ export default function SimulatorPage() {
         </div>
       </section>
 
-      <section className="section section--dark enroll" id="download">
-        <div className="wrap enroll-grid">
-          <Reveal>
-            <p className="eyebrow eyebrow--light">Download</p>
-            <SplitText as="h2" className="mega mega--light">Free.<br />Just tell us who you are.</SplitText>
-            <ul className="checks">
-              {AEROSIM.included.map((i) => <li key={i}><IconCheck /> {i}</li>)}
+      {/* 7 · Download */}
+      <section className="sx-section sx-dark" id="download" data-nav-dark>
+        <div className="wrap sx-dl">
+          <Reveal className="sx-dl-copy">
+            <h2 className="sx-h2 sx-h2--light">Free. Just tell us who you are.</h2>
+            <ul className="sx-included">
+              {AEROSIM.included.map((i) => <li key={i}>{i}</li>)}
             </ul>
-            <p className="sim-spec"><b>Tested on</b> {AEROSIM.tested}</p>
-            <p className="sim-spec">{AEROSIM.fine}</p>
+            <p className="sx-fine"><b>Tested on</b> {AEROSIM.tested}</p>
+            <p className="sx-fine">{AEROSIM.fine}</p>
           </Reveal>
-          <Reveal delay={120}><DownloadForm /></Reveal>
+          <Reveal delay={120} className="sx-dl-form"><DownloadForm /></Reveal>
         </div>
       </section>
     </>

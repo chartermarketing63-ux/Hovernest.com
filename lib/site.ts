@@ -55,6 +55,9 @@ export const SIMULATOR = {
   price: 'Free',
   downloadUrl: process.env.NEXT_PUBLIC_SIMULATOR_DOWNLOAD_URL || '',
   video: process.env.NEXT_PUBLIC_SIMULATOR_VIDEO || '',
+  // Real AeroSim screenshots, kept in public/aerosim/. The first one is the large hero picture;
+  // the rest form the gallery. While this list is empty the page shows a drawn flight view instead.
+  shots: [] as { src: string; alt: string; caption?: string }[],
 };
 
 export const INTERNSHIP = {
