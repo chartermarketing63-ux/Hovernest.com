@@ -16,9 +16,6 @@ const HANGAR = [
     { n: 'Wartime fighter II', d: 'A second classic fighter with its own handling.' },
     { n: 'Aerobatic monoplane', d: 'Rolls, loops and knife-edge flight.' },
   ] },
-  { group: 'VTOL', items: [
-    { n: 'HATZE D1', d: 'Our delivery VTOL. Take off vertically, change to winged flight and release the delivery pod.' },
-  ] },
 ];
 
 const MODES = [

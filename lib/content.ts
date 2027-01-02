@@ -274,7 +274,6 @@ export const AEROSIM = {
   fleet: [
     { n: '5', t: 'Drones', d: 'Training quad, camera drone, FPV racer, agricultural sprayer and heavy-lift hexacopter.' },
     { n: '5', t: 'Aeroplanes', d: 'An easy trainer, a classic tail-dragger, two wartime fighters and an aerobatic monoplane.' },
-    { n: '1', t: 'HATZE D1', d: 'Our delivery VTOL: take off vertically, change to winged flight and release the delivery pod.' },
   ],
   features: [
     { t: 'Learn step by step', items: ['Five guided lessons, from your first take-off to a figure of eight', 'Five scored missions, including precision landing, a gate race and crosswind flying', 'Angle, Rate and Acro flight modes'] },
@@ -282,7 +281,7 @@ export const AEROSIM = {
     { t: 'A world worth flying in', items: ['Mountain airfield with forest, lake, runway and live clouds', 'Six weather settings, from a calm morning to strong gusts'] },
     { t: 'Build and tune', items: ['Change propellers, motors, battery and weight, and see the estimated effect at once', 'Adjust the flight controller yourself', 'Record flights and export the data'] },
   ],
-  included: ['Free to download, no payment', '11 aircraft, 5 guided lessons, 5 scored missions', 'Windows 11 (64-bit)', 'Your flights stay on your computer'],
+  included: ['Free to download, no payment', '10 aircraft, 5 guided lessons, 5 scored missions', 'Windows 11 (64-bit)', 'Your flights stay on your computer'],
   tested: 'Windows 11 (64-bit), NVIDIA RTX 2050 4 GB, 16 GB RAM',
   fine: 'Performance figures are estimates, not manufacturer data. The simulator does not replace certified flight training.',
 };

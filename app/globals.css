@@ -1036,8 +1036,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sim-k { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-light); margin-bottom: 12px; }
 .sim-h { font-family: var(--mega); text-transform: uppercase; font-size: var(--step-4); line-height: 1; letter-spacing: 0.01em; margin-bottom: 14px; }
 .sim-note { color: rgba(247,244,232,0.7); font-size: 15px; line-height: 1.55; margin-top: 12px; }
-.sim-hangar { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(20px, 3vw, 40px); }
-.sim-hangar-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.sim-hangar { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
+.sim-hangar-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .sim-hangar-list ul { display: grid; gap: 6px; }
 .sim-hangar-list button { width: 100%; text-align: left; min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line-light); background: transparent; color: var(--cream); font: inherit; font-size: 14.5px; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
 .sim-hangar-list button:hover { border-color: rgba(247,244,232,0.4); }

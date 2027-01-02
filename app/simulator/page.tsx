@@ -14,8 +14,9 @@ import SimInside from './SimInside';
 
 export const metadata: Metadata = pageMeta({
   title: 'Hovernest AeroSim: free RC flight simulator for Windows',
-  description: 'Learn to fly RC drones and aeroplanes on your PC. 11 aircraft, guided lessons, scored missions, real flight physics and FlySky FS-SM600 support. Free download.',
+  description: 'Learn to fly RC drones and aeroplanes on your PC. 10 aircraft, guided lessons, scored missions, real flight physics and FlySky FS-SM600 support. Free download.',
   path: '/simulator',
+  image: '/aerosim/share.jpg',
   absoluteTitle: true,
 });
 
@@ -32,7 +33,7 @@ const SIM_LD = {
   applicationSubCategory: 'Flight simulator',
   operatingSystem: 'Windows 11 (64-bit)',
   url: abs('/simulator'),
-  image: abs(SIMULATOR.shots[0]?.src || '/hatze/studio.jpg'),
+  image: abs(SIMULATOR.shots[0]?.src || '/aerosim/camera-drone-nest.webp'),
   publisher: ORG_REF,
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
@@ -40,7 +41,7 @@ const SIM_LD = {
 };
 
 const FACTS = [
-  ['11', 'aircraft'],
+  ['10', 'aircraft'],
   ['5', 'guided lessons'],
   ['5', 'scored missions'],
   ['6', 'weather settings'],
@@ -137,7 +138,7 @@ export default function SimulatorPage() {
       <section className="sx-section sx-white">
         <div className="wrap sx-split">
           <Reveal className="sx-split-head">
-            <h2 className="sx-h2">Eleven aircraft.{" "}<br />One hangar.</h2>
+            <h2 className="sx-h2">Ten aircraft.{" "}<br />One hangar.</h2>
           </Reveal>
           <ul className="sx-list">
             {AEROSIM.fleet.map((f, i) => (
