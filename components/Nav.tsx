@@ -14,8 +14,12 @@ export default function Nav() {
     let last = window.scrollY;
     const on = () => {
       const y = window.scrollY;
-      const dark = document.querySelector('[data-nav-dark]');
-      setOverDark(Boolean(dark && dark.getBoundingClientRect().bottom > 64));
+      // light text only while a dark section is actually behind the bar
+      const under = Array.from(document.querySelectorAll('[data-nav-dark]')).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= 64 && r.bottom > 64;
+      });
+      setOverDark(under);
       // Zipline-style: hide on scroll down, show on scroll up
       setHidden(y > 300 && y > last + 2);
       if (y < last - 2) setHidden(false);
