@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { pageMeta, breadcrumb, abs, ORG_REF } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 import Reveal from '@/components/Reveal';
@@ -44,8 +46,17 @@ const FACTS = [
   ['6', 'weather settings'],
 ];
 
+// The AeroSim film: a 1080p file for large screens and a 720p file for phones, in public/video/.
+const FILM_1080 = '/video/aerosim-1080.mp4';
+const FILM_720 = '/video/aerosim-720.mp4';
+const FILM_POSTER = '/video/aerosim-poster.webp';
+
 export default function SimulatorPage() {
-  const [hero, ...gallery] = SIMULATOR.shots;
+  const hasLocalFilm = existsSync(join(process.cwd(), 'public', FILM_720));
+  const film = SIMULATOR.video || (hasLocalFilm ? FILM_720 : '');
+  // With a film in the top frame every screenshot goes to the gallery; otherwise the first one leads.
+  const [hero, ...rest] = SIMULATOR.shots;
+  const gallery = film ? SIMULATOR.shots : rest;
   return (
     <>
       <JsonLd data={[SIM_LD, breadcrumb([['AeroSim simulator', '/simulator']])]} />
@@ -63,10 +74,15 @@ export default function SimulatorPage() {
         </div>
         <div className="wrap">
           <Reveal className="sx-frame">
-            {SIMULATOR.video ? (
-              isEmbed(SIMULATOR.video)
-                ? <iframe src={SIMULATOR.video} title="AeroSim preview" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
-                : <video src={SIMULATOR.video} controls playsInline preload="metadata" poster={hero?.src} />
+            {film ? (
+              isEmbed(film)
+                ? <iframe src={film} title="Hovernest AeroSim film" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+                : (
+                  <video autoPlay muted loop playsInline controls preload="metadata" poster={hasLocalFilm ? FILM_POSTER : hero?.src} aria-label="Hovernest AeroSim film: aircraft flying over the AeroSim airfield">
+                    {hasLocalFilm && <source src={FILM_1080} type="video/mp4" media="(min-width: 1100px)" />}
+                    <source src={film} type="video/mp4" />
+                  </video>
+                )
             ) : hero ? (
               <Image src={hero.src} alt={hero.alt} fill priority sizes="(max-width: 1360px) 100vw, 1360px" />
             ) : (
@@ -106,7 +122,7 @@ export default function SimulatorPage() {
           </div>
           <div className="sx-gallery" tabIndex={0} aria-label="Screenshots, scroll sideways">
             {gallery.map((g, i) => (
-              <figure key={g.src} className={`sx-shot${i % 3 === 0 ? ' sx-shot--wide' : ''}`}>
+              <figure key={g.src} className={`sx-shot${i % 2 === 0 ? ' sx-shot--wide' : ''}`}>
                 <div className="sx-shot-img">
                   <Image src={g.src} alt={g.alt} fill sizes="(max-width: 700px) 86vw, 60vw" />
                 </div>

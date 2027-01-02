@@ -53,11 +53,19 @@ export const INTERNSHIP_VIDEO = {
 export const SIMULATOR = {
   name: 'Hovernest AeroSim',
   price: 'Free',
-  downloadUrl: process.env.NEXT_PUBLIC_SIMULATOR_DOWNLOAD_URL || '',
+  // The AeroSim installer lives in GitHub Releases on the website repo. "latest" always points at the newest
+  // release, so a new version only needs a new release with a file of exactly this name.
+  // RELEASE_DOWNLOAD = 'https://github.com/chartermarketing63-ux/Hovernest.com/releases/latest/download/Hovernest-AeroSim-Setup.zip'
+  downloadUrl: process.env.NEXT_PUBLIC_SIMULATOR_DOWNLOAD_URL || '', // switch on once the release exists: RELEASE_DOWNLOAD
   video: process.env.NEXT_PUBLIC_SIMULATOR_VIDEO || '',
   // Real AeroSim screenshots, kept in public/aerosim/. The first one is the large hero picture;
   // the rest form the gallery. While this list is empty the page shows a drawn flight view instead.
-  shots: [] as { src: string; alt: string; caption?: string }[],
+  shots: [
+    { src: '/aerosim/camera-drone-nest.webp', alt: 'A camera drone hovering over the helipad at the Hovernest nest in AeroSim', caption: 'Camera drone at the Hovernest nest' },
+    { src: '/aerosim/aerobatic-lake.webp', alt: 'A purple Hovernest aerobatic plane banking over the lake next to the runway', caption: 'Aerobatic monoplane over the lake' },
+    { src: '/aerosim/sprayer-nest.webp', alt: 'An agricultural spraying drone with a white tank hovering over the helipad', caption: 'Agricultural sprayer, ready to work' },
+    { src: '/aerosim/aerobatic-sunset.webp', alt: 'The aerobatic plane flying low past the runway in evening light', caption: 'Evening flight past the runway' },
+  ] as { src: string; alt: string; caption?: string }[],
 };
 
 export const INTERNSHIP = {

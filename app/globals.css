@@ -1213,3 +1213,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sx-fact dd { margin-left: 0; }
 .sx-h2 { text-wrap: balance; }
 @media (max-width: 900px) { .sx-h2 br { display: none; } .sx-h2 { font-size: clamp(2.6rem, 1.4rem + 6vw, 4rem); } }
+/* Gallery on tablets and laptops: two rows of alternating widths (7+5, 5+7), all visible at once */
+@media (min-width: 901px) {
+  .sx-gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); overflow: visible; max-width: var(--wrap); margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--pad) 0; scroll-snap-type: none; }
+  .sx-shot, .sx-shot--wide { flex: none; }
+  .sx-shot:nth-child(4n+1), .sx-shot:nth-child(4n+4) { grid-column: span 7; }
+  .sx-shot:nth-child(4n+2), .sx-shot:nth-child(4n+3) { grid-column: span 5; }
+  .sx-shot .sx-shot-img { aspect-ratio: auto; height: clamp(260px, 30vw, 440px); }
+}
+.sx-shot-img img { transition: transform 1.2s var(--ease); }
+@media (hover: hover) { .sx-shot:hover .sx-shot-img img { transform: scale(1.03); } }
