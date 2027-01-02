@@ -7,7 +7,7 @@ import TrackCards from '@/components/TrackCards';
 import Reveal from '@/components/Reveal';
 import StickyEnroll from '@/components/StickyEnroll';
 import { IconCheck, IconShield } from '@/components/Icons';
-import { INTERNSHIP, JUDGING, TRACKS } from '@/lib/site';
+import { INTERNSHIP, JUDGING, TRACKS, RAZORPAY_URL } from '@/lib/site';
 import SplitText from '@/components/SplitText';
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ const FAQ = [
   { q: 'Who can apply?', a: 'College students from any branch listed in the three tracks. If your department is not listed, pick the track closest to the work you want to do.' },
   { q: 'Is it online?', a: 'Yes. The full internship is online and runs for 1 month.' },
   { q: 'Do I work in a team?', a: 'No. Every student works individually on one module, so your project is entirely yours to present.' },
-  { q: 'What does it cost?', a: `${INTERNSHIP.price}, one time.` },
+  { q: 'What does it cost?', a: `${INTERNSHIP.price}, one time. After you submit the application form you are taken to the Razorpay payment page. If you closed it before paying, use the "Already applied? Pay here" link at the bottom of this page.` },
   { q: 'How are winners chosen?', a: `Projects are judged on ${JUDGING.map((j) => j.toLowerCase()).join(', ')}, adapted to each track. There is one winner per track, plus an overall winner who gets ${INTERNSHIP.prize}, a mystery gift and a drone named after them.` },
   { q: 'Who owns the work?', a: 'All designs and code created in the internship belong to Hovernest. Every student signs the internship agreement before starting.' },
   { q: 'Which track should I pick?', a: 'Mechanical, aerospace and related branches usually pick Hardware & Design. ECE, EEE, instrumentation and robotics pick Electronics & Embedded. CSE, IT, AI/ML, data science and cybersecurity pick Software & AI.' },
@@ -155,7 +155,8 @@ export default function InternshipPage() {
             <span className="enroll-price">{INTERNSHIP.price}</span>
             <span className="enroll-sub">One-time fee · {INTERNSHIP.mode} · {INTERNSHIP.duration}</span>
             <EnrollButton showPrice={false} className="btn--block btn--lg" />
-            <p className="enroll-secure"><IconShield /> Opens the official Hovernest application form</p>
+            <p className="enroll-secure"><IconShield /> Fill in the application form, then pay {INTERNSHIP.price} securely on Razorpay</p>
+            <a className="enroll-pay" href={RAZORPAY_URL} target="_blank" rel="noopener">Already applied? Pay {INTERNSHIP.price} here →</a>
             <p className="enroll-fine">Designs and code belong to Hovernest. Agreement required.</p>
           </Reveal>
         </div>

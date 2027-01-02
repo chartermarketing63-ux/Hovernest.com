@@ -35,8 +35,9 @@ export const APPLY_URL =
   process.env.NEXT_PUBLIC_APPLY_URL ||
   'https://forms.zohopublic.in/infohove1/form/HovernestOnlineDroneInternshipApplicationEnrolment/formperma/jV64Vab5jdX6KRKoc0McCuMZHHYrzWlaqVWZyPTdyVk';
 
-// Razorpay Payment Page / Payment Link (not used by the buttons while the Zoho form handles enrolment).
-export const RAZORPAY_URL = process.env.NEXT_PUBLIC_RAZORPAY_URL || '';
+// Razorpay payment page for the ₹3,999 internship fee. The Zoho form redirects here after submit;
+// the internship page also links to it for people who applied but didn't finish paying.
+export const RAZORPAY_URL = process.env.NEXT_PUBLIC_RAZORPAY_URL || 'https://rzp.io/rzp/BCHjfVv';
 
 // The SaaS-style promo video for the top of the internship page.
 // Drop an .mp4 into /public/video/ and set the path, or use a YouTube/Vimeo/Loom embed URL.
